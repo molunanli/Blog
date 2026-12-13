@@ -237,7 +237,7 @@
 <h2 id="五、把本站的实际情况摊开"><a href="#五、把本站的实际情况摊开" class="headerlink" title="五、把本站的实际情况摊开"></a>五、把本站的实际情况摊开</h2><p>写这一节之前我查了一遍自己的站，结果不太好看。</p>
 <p><strong>111 处</strong>写死的绝对地址 <code>https://molunanli.github.io/Blog/...</code>，分布在 20 篇文章里。<strong>0 处</strong>用了 root 相对路径。也就是说：<strong>全站只用了一种写法，而那种写法对域名变化最敏感。</strong></p>
 <p>更难看的是另一件事。我在写这个栏目总目录那篇时，给 about 页加了 7 个链接，写成了：</p>
-<div class="code-block" data-lang="text" data-file="text"><div class="code-bar"><span class="code-lang">text</span><span class="code-file">text</span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">href=&quot;/2026/11/pc-repair-handbook-index/&quot;</span><br></pre></td></tr></table></div></div></div>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">href=&quot;/2026/11/pc-repair-handbook-index/&quot;</span><br></pre></td></tr></table></div></div></div>
 
 <p>少了 <code>/Blog/</code> 前缀。构建没报错，页面看起来也正常，点下去<strong>全是 404</strong>。这不是理论推演，是昨天刚发生、今天才发现的事故。</p>
 <div class="note note--warn"><span class="note-title">⚠️ 这类错误为什么特别难发现</span>因为<strong>它在构建和本地预览里都是"成功"的</strong>。Hexo 不会检查你手写的 href 指向哪里，`hexo generate` 的报告里只有"Generated: XX files"。本地用 server 预览时，`/2026/...` 这个路径甚至可能真的能打开（取决于 server 的 root 处理），一上线就死。<br><strong>唯一可靠的检查方式</strong>：对生成后的 HTML 提取所有站内 href，逐个去线上 curl 状态码。肉眼扫是扫不出来的。</div>
@@ -287,7 +287,7 @@
 <p><strong>第二件：图片坚持相对写法。</strong> 这一条不用做，<strong>别改就行</strong>。<code>prependRoot</code> 已经帮你处理了，反而是”为了保险”改成绝对地址会把安全的东西弄不安全。</p>
 <p><strong>第三件：把 Giscus 的 mapping 从 <code>pathname</code> 换掉。</strong> 这条最容易被漏，因为它在主题配置里，不在文章里。</p>
 <p>现在本站的配置是：</p>
-<div class="code-block" data-lang="yaml" data-file="yaml"><div class="code-bar"><span class="code-lang">yaml</span><span class="code-file">yaml</span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">giscus:</span></span><br><span class="line">  <span class="attr">repo:</span> <span class="string">molunanli/Blog</span>        <span class="comment"># 与域名无关，安全</span></span><br><span class="line">  <span class="attr">repoId:</span> <span class="string">R_kgDOUMGUlQ</span>        <span class="comment"># 与域名无关，安全</span></span><br><span class="line">  <span class="attr">mapping:</span> <span class="string">pathname</span>           <span class="comment"># ← 这里有问题</span></span><br></pre></td></tr></table></div></div></div>
+<div class="code-block" data-lang="yaml" data-file=""><div class="code-bar"><span class="code-lang">yaml</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">giscus:</span></span><br><span class="line">  <span class="attr">repo:</span> <span class="string">molunanli/Blog</span>        <span class="comment"># 与域名无关，安全</span></span><br><span class="line">  <span class="attr">repoId:</span> <span class="string">R_kgDOUMGUlQ</span>        <span class="comment"># 与域名无关，安全</span></span><br><span class="line">  <span class="attr">mapping:</span> <span class="string">pathname</span>           <span class="comment"># ← 这里有问题</span></span><br></pre></td></tr></table></div></div></div>
 
 <p><code>repo</code> 和 <code>repoId</code> 指向的是<strong>仓库</strong>，跟域名没关系，换了域名也不用改——这点设计得很好。</p>
 <p>但 <code>mapping: pathname</code> 的意思是：<strong>用页面的路径去匹配对应的 Discussion。</strong> 现在每篇文章的 pathname 是 <code>/Blog/2026/09/xxx/</code>。一旦 root 从 <code>/Blog/</code> 变成 <code>/</code>，pathname 就变成 <code>/2026/09/xxx/</code>——<strong>对不上原来的 Discussion，所有历史评论全部”消失”</strong>（其实还在 GitHub 上，只是页面上匹配不到）。</p>
@@ -303,7 +303,7 @@
 <p><strong>第 3 步 · 仓库设置里填自定义域名，勾上 Enforce HTTPS。</strong> 证书签发可能要等几十分钟到几小时。</p>
 <p><strong>第 4 步 · 改 <code>_config.yml</code>。</strong> <code>url</code> 换成新域名，<code>root</code> 按实际情况改（放根目录就是 <code>/</code>）。</p>
 <p><strong>第 5 步 · 批量替换站内链接。</strong> 这一步取决于你走的是哪种写法：</p>
-<div class="code-block" data-lang="bash" data-file="bash"><div class="code-bar"><span class="code-lang">bash</span><span class="code-file">bash</span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 若 root 由 /Blog/ 变为 /，且链接是绝对地址</span></span><br><span class="line"><span class="comment"># 注意：先备份，再替换，别在生产目录上试</span></span><br><span class="line">grep -rl <span class="string">&#x27;molunanli.github.io/Blog&#x27;</span> <span class="built_in">source</span>/_posts/ | xargs sed -i <span class="string">&#x27;s|molunanli.github.io/Blog|yourdomain.com|g&#x27;</span></span><br></pre></td></tr></table></div></div></div>
+<div class="code-block" data-lang="bash" data-file=""><div class="code-bar"><span class="code-lang">bash</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 若 root 由 /Blog/ 变为 /，且链接是绝对地址</span></span><br><span class="line"><span class="comment"># 注意：先备份，再替换，别在生产目录上试</span></span><br><span class="line">grep -rl <span class="string">&#x27;molunanli.github.io/Blog&#x27;</span> <span class="built_in">source</span>/_posts/ | xargs sed -i <span class="string">&#x27;s|molunanli.github.io/Blog|yourdomain.com|g&#x27;</span></span><br></pre></td></tr></table></div></div></div>
 
 <p><strong>第 6 步 · 重新提交 sitemap，并在旧地址留一句”已迁移”。</strong> 搜索引擎需要主动通知，等它自己发现要好几天。</p>
 <h2 id="九、别被”换域名会掉权重”吓住"><a href="#九、别被”换域名会掉权重”吓住" class="headerlink" title="九、别被”换域名会掉权重”吓住"></a>九、别被”换域名会掉权重”吓住</h2><p>网上流传”换域名 SEO 归零”，这话不准确，但也别当耳旁风。客观地说：</p>
@@ -428,13 +428,13 @@
                 <h2 class="card-title" id="relTitle">📎 相关文章</h2>
                 <ul class="related-list" id="relatedList">
                     
+                        <li><a href="/Blog/2026/11/markdown-typesetting/">Markdown 与排版规范：一份能搬到任何地方的稿子</a></li>
+                    
                         <li><a href="/Blog/2026/11/one-click-deploy/">本地一键部署脚本：push 即上线</a></li>
                     
                         <li><a href="/Blog/2026/11/why-self-host-blog/">为什么 2026 年还要自己搭一个博客：三笔账算完再决定</a></li>
                     
                         <li><a href="/Blog/2026/09/publish-hexo-theme/">把你的 Hexo 主题发布出去：GitHub + npm + 官方主题列表，小白完整指南</a></li>
-                    
-                        <li><a href="/Blog/2026/09/writing-publishing-manual/">mangaka 写作与发布手册：从新建文章到上线</a></li>
                     
                 </ul>
             </section>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 448" role="img" aria-label="内容形态与对应排版块的映射：并列对比用表格、警告用提示框、操作步骤用编号列表、命令用代码块">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .hd { font-size: 10.5px; font-weight: 700; fill: #4c463e; }
+    .nm { font-size: 10.5px; fill: #1c1a17; }
+    .bl { font-size: 10.5px; font-weight: 700; }
+    .no { font-size: 10px; fill: #8a8175; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .ln { stroke: #e5dcc9; stroke-width: 1; }
+    .r1 { fill: #fdf8ec; stroke: #e5dcc9; stroke-width: 1; }
+    .c1 { fill: #2f5d8a; }
+    .c2 { fill: #b02f2f; }
+    .c3 { fill: #a87c1c; }
+    .c4 { fill: #3f6b38; }
+  </style>
+
+  <rect class="bg" width="680" height="448"/>
+
+  <text class="t th" x="30" y="36">别问"能不能用表格"，问"你想让人比什么"</text>
+  <text class="t ts" x="30" y="58">六种要说的事，各有一个更合适的块</text>
+
+  <text class="t hd" x="44" y="90">你想说的</text>
+  <text class="t hd" x="290" y="90">用这个</text>
+  <text class="t hd" x="470" y="90">别用它</text>
+  <line class="ln" x1="30" y1="100" x2="646" y2="100"/>
+
+  <rect class="r1" x="30" y="108" width="616" height="46" rx="6"/>
+  <text class="t nm" x="44" y="136">三五个方案，要横向对比同一组属性</text>
+  <text class="t bl c1" x="290" y="136">表格</text>
+  <text class="t no" x="470" y="136">长段落逐条罗列</text>
+
+  <rect class="r1" x="30" y="160" width="616" height="46" rx="6"/>
+  <text class="t nm" x="44" y="188">一个会出事的前提、一个不可逆的操作</text>
+  <text class="t bl c2" x="290" y="188">warn 提示框</text>
+  <text class="t no" x="470" y="188">正文里加粗（容易被跳过）</text>
+
+  <rect class="r1" x="30" y="212" width="616" height="46" rx="6"/>
+  <text class="t nm" x="44" y="240">一句补充经验、一个省时间的动作</text>
+  <text class="t bl c3" x="290" y="240">tip 提示框</text>
+  <text class="t no" x="470" y="240">脚注（移动端根本看不到）</text>
+
+  <rect class="r1" x="30" y="264" width="616" height="46" rx="6"/>
+  <text class="t nm" x="44" y="292">术语解释、边界声明、"本文不涉及什么"</text>
+  <text class="t bl c1" x="290" y="292">info 提示框</text>
+  <text class="t no" x="470" y="292">塞进表格单元格</text>
+
+  <rect class="r1" x="30" y="316" width="616" height="46" rx="6"/>
+  <text class="t nm" x="44" y="344">有先后顺序、错一步就得重来的操作</text>
+  <text class="t bl c4" x="290" y="344">编号列表</text>
+  <text class="t no" x="470" y="344">表格（顺序感会消失）</text>
+
+  <rect class="r1" x="30" y="368" width="616" height="46" rx="6"/>
+  <text class="t nm" x="44" y="396">命令、配置、预期输出</text>
+  <text class="t bl c4" x="290" y="396">代码块</text>
+  <text class="t no" x="470" y="396">行内代码凑成长句</text>
+
+  <text class="t ft" x="30" y="434">本站现状：25 篇里 85 张表、255 个代码块、215 个提示框（warn 93 / tip 84 / info 38）。</text>
+</svg>

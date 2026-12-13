@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="三种写法的可移植性对比：标准 Markdown、自定义 HTML 组件、生成器标签插件">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .m { font-family: ui-monospace, Consolas, "Courier New", monospace; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .hd { font-size: 10.5px; font-weight: 700; fill: #4c463e; }
+    .nm { font-size: 11px; font-weight: 700; }
+    .ds { font-size: 9.5px; fill: #4c463e; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .card { fill: #fffdf6; stroke: #e0d6c0; stroke-width: 1.5; }
+    .ln { stroke: #e5dcc9; stroke-width: 1; }
+    .ok { font-size: 14px; font-weight: 700; fill: #4f7f47; }
+    .no { font-size: 14px; font-weight: 700; fill: #cc3b3b; }
+    .mid { font-size: 13px; font-weight: 700; fill: #a87c1c; }
+  </style>
+
+  <rect class="bg" width="680" height="400"/>
+
+  <text class="t th" x="30" y="36">写法的可移植性：越省事，越搬不走</text>
+  <text class="t ts" x="30" y="58">四种"换掉"的场景，三种写法各自的存活情况</text>
+
+  <!-- 表头 -->
+  <text class="t hd" x="44" y="92">写法</text>
+  <text class="t hd" x="340" y="92" text-anchor="middle">换渲染器</text>
+  <text class="t hd" x="432" y="92" text-anchor="middle">换主题</text>
+  <text class="t hd" x="524" y="92" text-anchor="middle">换生成器</text>
+  <text class="t hd" x="616" y="92" text-anchor="middle">导出到 Typora</text>
+  <line class="ln" x1="30" y1="102" x2="646" y2="102"/>
+
+  <!-- 行 1 -->
+  <rect class="card" x="30" y="114" width="616" height="66" rx="8"/>
+  <text class="t nm" x="44" y="138">① 纯标准 Markdown</text>
+  <text class="t ds" x="44" y="156">标题 / 表格 / 代码块 / 列表 / 加粗</text>
+  <text class="t ok" x="340" y="152" text-anchor="middle">✓</text>
+  <text class="t ok" x="432" y="152" text-anchor="middle">✓</text>
+  <text class="t ok" x="524" y="152" text-anchor="middle">✓</text>
+  <text class="t ok" x="616" y="152" text-anchor="middle">✓</text>
+
+  <!-- 行 2 -->
+  <rect class="card" x="30" y="188" width="616" height="66" rx="8"/>
+  <text class="t nm" x="44" y="212">② + 自定义 HTML 组件</text>
+  <text class="t ds" x="44" y="230">本站的 .note 提示框（共 215 个）</text>
+  <text class="t ok" x="340" y="226" text-anchor="middle">✓</text>
+  <text class="t mid" x="432" y="226" text-anchor="middle">△</text>
+  <text class="t ok" x="524" y="226" text-anchor="middle">✓</text>
+  <text class="t mid" x="616" y="226" text-anchor="middle">△</text>
+
+  <!-- 行 3 -->
+  <rect class="card" x="30" y="262" width="616" height="66" rx="8"/>
+  <text class="t nm" x="44" y="286">③ + 生成器标签插件</text>
+  <text class="t ds" x="44" y="304">{% post_link %} 之类的专有语法</text>
+  <text class="t ok" x="340" y="300" text-anchor="middle">✓</text>
+  <text class="t ok" x="432" y="300" text-anchor="middle">✓</text>
+  <text class="t no" x="524" y="300" text-anchor="middle">✗</text>
+  <text class="t no" x="616" y="300" text-anchor="middle">✗</text>
+
+  <text class="t ft" x="30" y="356">✓ 原样可用　△ 能读，但样式/语义丢失　✗ 直接失效或显示成源码</text>
+  <text class="t ft" x="30" y="378">每往下加一层，表达力涨一点，能搬走的地方少一片。①是底线，②是权衡，③是抵押。</text>
+</svg>

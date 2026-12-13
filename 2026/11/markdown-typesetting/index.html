@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Markdown 与排版规范：一份能搬到任何地方的稿子 · 我的博客</title>
+<meta name="description" content="这个站 25 篇文章，正文里一个一级标题都没有；代码块里的 # 反而有 40 个。这不是排版习惯，是几条硬规则的结果。这篇把规则背后的实测数据摊开：85 张表、255 个代码块、215 个提示框怎么分布，标题为什么只到 h3，HTML 缩进四个空格会变成什么，以及四个本地预览看着正常、页面却是坏的坑">
+<meta name="theme-color" content="#f7f1e3">
+
+<!-- 防主题闪烁：在任何渲染前确定主题 -->
+<script>
+(function () {
+    var k = 'manga-blog-theme';
+    var saved = null;
+    try { saved = localStorage.getItem(k); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Blog/css/style.css">
+<link rel="alternate" href="/Blog/atom.xml" title="我的博客" type="application/atom+xml">
+<script>window.SEARCH_JSON_URL = '/Blog/search.json';</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body data-root="/Blog/">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+    <div class="shell">
+        <nav class="navbar" aria-label="主导航">
+            <a class="brand" href="/Blog/" aria-label="我的博客 首页">
+                <span class="brand-seal" aria-hidden="true">博客</span>
+                我的博客
+            </a>
+
+            <ul class="nav-links">
+                
+                    
+                    <li><a href="/Blog/" data-nav="/">首页</a></li>
+                
+                    
+                    <li><a href="/Blog/archives" data-nav="/archives">归档</a></li>
+                
+                    
+                    <li><a href="/Blog/tags" data-nav="/tags">标签</a></li>
+                
+                    
+                    <li><a href="/Blog/categories" data-nav="/categories">分类</a></li>
+                
+                    
+                    <li><a href="/Blog/about" data-nav="/about">关于</a></li>
+                
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchBtn" type="button" aria-label="搜索文章" title="搜索（Ctrl / ⌘ + K）">🔍</button>
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="切换至暗色模式" aria-pressed="false" title="切换至暗色模式">🌙</button>
+                <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">☰</button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<nav class="drawer" id="drawer" aria-label="移动端导航" aria-hidden="true">
+    <div class="drawer-head">
+        <span class="drawer-title">📖 目录导航</span>
+        <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭菜单">✕</button>
+    </div>
+    
+        
+        <a href="/Blog/" data-nav="/">首页</a>
+    
+        
+        <a href="/Blog/archives" data-nav="/archives">归档</a>
+    
+        
+        <a href="/Blog/tags" data-nav="/tags">标签</a>
+    
+        
+        <a href="/Blog/categories" data-nav="/categories">分类</a>
+    
+        
+        <a href="/Blog/about" data-nav="/about">关于</a>
+    
+    <p class="drawer-note">我的博客 — 日式漫画风 · Hexo 主题</p>
+</nav>
+
+
+
+<main class="site-main" id="articleRoot"
+      data-post-id="markdown-typesetting"
+      data-post-title="Markdown 与排版规范：一份能搬到任何地方的稿子"
+      data-post-likes="0">
+
+    
+
+<script>
+    /* 供 app.js 的目录滚动高亮使用（headings 由模板计算） */
+    var headings = [{"level":"2","id":"一、先认清一件事：稿子不归你管","text":"一、先认清一件事：稿子不归你管"},{"level":"2","id":"二、标题层级：为什么正文里一个-h1-都没有","text":"二、标题层级：为什么正文里一个 h1 都没有"},{"level":"2","id":"三、块的形态：别问“能不能用表格”","text":"三、块的形态：别问“能不能用表格”"},{"level":"3","id":"表格：85-张","text":"表格：85 张"},{"level":"3","id":"代码块：255-个","text":"代码块：255 个"},{"level":"3","id":"提示框：215-个","text":"提示框：215 个"},{"level":"2","id":"四、缩进四个空格：一次真实的翻车","text":"四、缩进四个空格：一次真实的翻车"},{"level":"2","id":"五、比缩进更隐蔽：提示框里的-Markdown-根本不解析","text":"五、比缩进更隐蔽：提示框里的 Markdown 根本不解析"},{"level":"3","id":"顺带一个：半角直引号会打乱加粗的配对","text":"顺带一个：半角直引号会打乱加粗的配对"},{"level":"2","id":"六、一个我还没解决的：引号","text":"六、一个我还没解决的：引号"},{"level":"2","id":"七、发布前检查清单","text":"七、发布前检查清单"},{"level":"2","id":"这套规范的代价","text":"这套规范的代价"},{"level":"2","id":"相关阅读","text":"相关阅读"}];
+</script>
+
+<div class="shell">
+    <nav class="crumbs" aria-label="面包屑导航">
+        <a href="/Blog/">首页</a><span class="sep" aria-hidden="true">›</span>
+        
+            <a href="/Blog/categories/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">使用指南</a><span class="sep" aria-hidden="true">›</span>
+        
+        <span id="crumbCurrent">Markdown 与排版规范：一份能搬到任何地方的稿子</span>
+    </nav>
+</div>
+
+<div class="shell">
+    <div class="grid grid--sidebar">
+
+        <!-- ============ 正文 ============ -->
+        <div class="stack">
+            <section class="article-head" id="articleHead">
+                
+                    <a class="chip chip--cat" href="/Blog/categories/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">使用指南</a>
+                
+                <h1 class="article-title">Markdown 与排版规范：一份能搬到任何地方的稿子</h1>
+                <div class="article-meta">
+                    <span>✍️ 博主</span>
+                    <span>📅 令和8年11月8日</span>
+                    <span>⏱ 阅读约 18 分钟</span>
+                    
+                    
+                </div>
+                <div class="tag-list" style="margin-top:14px">
+                    
+                        <a class="tag-chip" href="/Blog/tags/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2/">#独立博客</a>
+                    
+                        <a class="tag-chip" href="/Blog/tags/%E6%95%99%E7%A8%8B/">#教程</a>
+                    
+                        <a class="tag-chip" href="/Blog/tags/Hexo/">#Hexo</a>
+                    
+                </div>
+            </section>
+
+            <article class="card article-body" id="articleBody">
+                <div class="note note--tip"><span class="note-title">📚 独立博客实战 · 第 6 篇（内容线）</span>第 5 篇是操作手册：怎么新建、怎么预览、怎么发。这一篇讲手册里没写的部分——<strong>稿子本身该怎么写</strong>。为什么这个站死守标准 Markdown、标题层级怎么定、表格和提示框分别在什么场合用，以及四个真实翻过车的细节。它们的共同点是：<strong>本地预览看着正常，页面却是坏的</strong>。</div>
+
+<p>先看一组数字。</p>
+<p>这个站有 25 篇文章。正文里的一级标题是 <strong>0 个</strong>。代码块里的 <code>#</code> 却有 <strong>40 个</strong>——那是 bash 注释，不是标题。</p>
+<p>这不是巧合，是规则。而规则不是美学偏好，是被坑出来的。</p>
+<h2 id="一、先认清一件事：稿子不归你管"><a href="#一、先认清一件事：稿子不归你管" class="headerlink" title="一、先认清一件事：稿子不归你管"></a>一、先认清一件事：稿子不归你管</h2><p>你写的是 <code>.md</code> 文件，读者看到的是 <code>.html</code>。中间站着一个渲染器，它有权改写你的稿子。</p>
+<p>所以真正的问题是：<strong>你的稿子经得起几次改写？</strong></p>
+<p><img src="/Blog/images/layout/01-portability.svg" alt="三种写法的可移植性对比：标准 Markdown 到处都能用，自定义 HTML 组件打折，生成器标签插件绑定平台"></p>
+<p><em>图 1：四种“换掉”的场景，三种写法的存活情况。</em></p>
+<p>三种写法，三层代价：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>换渲染器</th>
+<th>换主题</th>
+<th>换生成器</th>
+<th>拖进 Typora</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 纯标准 Markdown（标题 &#x2F; 表格 &#x2F; 代码块 &#x2F; 列表）</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>② 加自定义 HTML 组件（本站的 <code>.note</code>）</td>
+<td>✓</td>
+<td>△</td>
+<td>✓</td>
+<td>△</td>
+</tr>
+<tr>
+<td>③ 加生成器标签插件（<code>&#123;% post_link %&#125;</code>）</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+</tbody></table></div>
+<p>本站选 <strong>① + ②，明确不用 ③</strong>。理由很具体。</p>
+<p>站内互链我写的是完整地址：</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://molunanli.github.io/Blog/2026/11/one-click-deploy/</span><br></pre></td></tr></table></div></div></div>
+
+<p>全站 126 处，全是这种写法，而不是 <code>&#123;% post_link one-click-deploy %&#125;</code>。后者更短、改域名时也更省事——但它是 Hexo 的私有语法。哪天我想换生成器，或者只想把这 25 个 md 拖进 Typora 接着写，<code>&#123;% %&#125;</code> 就是一串死字符。</p>
+<p>代价我认：<strong>如果换域名，要全局替换 126 处。</strong> 用 <code>sed</code> 一次替换是十分钟的事；而绑死在一个生成器上，是长期的事。</p>
+<div class="note note--info"><span class="note-title">📌 判断标准</span>一个写法该不该用，问自己一句：<strong>“如果明天换工具，这段要不要重写？”</strong>答案是要，那它就是抵押品——可以用，但要知道自己押了什么。本系列第 1 篇讲的“低维护”，在写作层面的含义就是这个。</div>
+
+<h2 id="二、标题层级：为什么正文里一个-h1-都没有"><a href="#二、标题层级：为什么正文里一个-h1-都没有" class="headerlink" title="二、标题层级：为什么正文里一个 h1 都没有"></a>二、标题层级：为什么正文里一个 h1 都没有</h2><p>实测 25 篇的标题分布：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>数量</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>h1</td>
+<td>0</td>
+<td>正文里一个都没有</td>
+</tr>
+<tr>
+<td>h2</td>
+<td>257</td>
+<td>节，每篇 8～14 个</td>
+</tr>
+<tr>
+<td>h3</td>
+<td>135</td>
+<td>节内小标题，只有一部分篇目用</td>
+</tr>
+<tr>
+<td>h4</td>
+<td>0</td>
+<td>从来没用过</td>
+</tr>
+</tbody></table></div>
+<p>h1 为 0 是刻意的：<strong>文章标题已经由模板渲染成一个 <code>&lt;h1&gt;</code> 了</strong>。正文里再写一个，一个页面就有两个 h1。对读屏软件是导航灾难，对搜索引擎是两个互相矛盾的主题信号。</p>
+<p>所以规则只有三条：</p>
+<ul>
+<li><strong>正文从 h2 起</strong>，最深到 h3</li>
+<li><strong>不用 h4</strong>。真需要第四层，说明这段该用表格或列表，而不是再套一个标题</li>
+<li><strong>h2 带中文序号</strong>（一、二、三）。序号不只是好看：别的文章引用时能写“第 4 篇第二节”，读者翻回去能对上</li>
+</ul>
+<p>h4 一个都没有这件事，我自己也没想到。写的时候没刻意遵守，是“需要第四层”的场合恰好都更适合用表格——<strong>层级深了，通常是内容该换个形态了</strong>。</p>
+<h2 id="三、块的形态：别问“能不能用表格”"><a href="#三、块的形态：别问“能不能用表格”" class="headerlink" title="三、块的形态：别问“能不能用表格”"></a>三、块的形态：别问“能不能用表格”</h2><p>排版最常见的错误不是选错样式，是<strong>用同一个块装所有内容</strong>：一个大表格里塞说明、塞警告、塞步骤，读者扫三行就放弃了。</p>
+<p>判断方法只有一句：<strong>你想让人比什么？</strong></p>
+<p><img src="/Blog/images/layout/03-block-chooser.svg" alt="六种表达意图与对应排版块的映射：横向对比用表格、会出事的前提用 warn 提示框、操作步骤用编号列表、命令用代码块"></p>
+<p><em>图 2：六种要说的事，各有一个更合适的块。</em></p>
+<h3 id="表格：85-张"><a href="#表格：85-张" class="headerlink" title="表格：85 张"></a>表格：85 张</h3><p>三条硬规则：</p>
+<ol>
+<li><strong>一行一个结论</strong>。不做“合并叙述”——单元格里出现“另外要注意”“顺便说”就是形态错了</li>
+<li><strong>最多 5 列</strong>。超过就拆成两张表或改成分段，横向滚动的表在手机上等于没有</li>
+<li><strong>能省的字全省</strong>。表格是拿来扫的，不是拿来读的</li>
+</ol>
+<p>还有一个高频坑：<strong>单元格里想写竖线，必须转义</strong>。直接写会把列拆开：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单元格里直接写竖线</td>
+<td>被当成分隔符，该行拆列、整表错位，包反引号也救不了</td>
+</tr>
+<tr>
+<td>竖线前加一个反斜杠</td>
+<td>正常显示为一个竖线字符</td>
+</tr>
+</tbody></table></div>
+<h3 id="代码块：255-个"><a href="#代码块：255-个" class="headerlink" title="代码块：255 个"></a>代码块：255 个</h3><p>语言标记的分布是这样的：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>标记</th>
+<th>数量</th>
+<th>用来装什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>text</code></td>
+<td>167</td>
+<td>菜单路径、报错原文、预期输出</td>
+</tr>
+<tr>
+<td><code>bash</code></td>
+<td>35</td>
+<td>命令行与脚本</td>
+</tr>
+<tr>
+<td><code>css</code> &#x2F; <code>js</code></td>
+<td>12 &#x2F; 12</td>
+<td>样式与脚本片段</td>
+</tr>
+<tr>
+<td><code>yaml</code></td>
+<td>9</td>
+<td>配置文件</td>
+</tr>
+<tr>
+<td><code>bat</code></td>
+<td>5</td>
+<td>Windows 命令</td>
+</tr>
+<tr>
+<td><code>html</code></td>
+<td>4</td>
+<td>结构片段</td>
+</tr>
+<tr>
+<td><code>ejs</code> &#x2F; <code>markdown</code> &#x2F; <code>json</code></td>
+<td>2 &#x2F; 2 &#x2F; 1</td>
+<td>模板、示例、数据</td>
+</tr>
+</tbody></table></div>
+<p>（另有 6 个没标语言，是早期的遗漏。）</p>
+<p><code>text</code> 用得最多，因为博客里大量篇幅在说“你屏幕上会看到什么”。这类内容没有语法可高亮，但它仍然需要<strong>是一个代码块</strong>——等宽字体、不被折行、可以一键复制。</p>
+<div class="note note--info"><span class="note-title">📌 本站代码块没有语法着色</span>配置里是 <code>hljs: false</code>。原因：主题是手绘纸感风格，语法高亮的配色和它打架；而站内代码多是 shell 与配置，着色的收益低于它带来的视觉噪声。<strong>语言标记的作用不是上色，是给代码块顶栏一个标签</strong>——顶栏显示语言名，旁边是复制与折叠按钮。</div>
+
+<h3 id="提示框：215-个"><a href="#提示框：215-个" class="headerlink" title="提示框：215 个"></a>提示框：215 个</h3><p>三个变体，分工明确：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>数量</th>
+<th>只用来装</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>note--warn</code></td>
+<td>93</td>
+<td>会出事的前提、不可逆的操作、容易误判的地方</td>
+</tr>
+<tr>
+<td><code>note--tip</code></td>
+<td>84</td>
+<td>省时间的经验、更好的一步、系列导航</td>
+</tr>
+<tr>
+<td><code>note--info</code></td>
+<td>38</td>
+<td>术语解释、边界声明、“本文不涉及什么”</td>
+</tr>
+</tbody></table></div>
+<p>“无修饰”的 <code>.note</code> 是 <strong>0 个</strong>——不写变体的提示框一律改成正文，因为<strong>没有语义的框等于没有框</strong>，只是给页面添了一块底色。</p>
+<p>密度也要控制：25 篇 215 个，平均每篇 8.6 个。我自己的线是<strong>一屏之内不超过 2 个</strong>。超了，说明那几段本该是正文。</p>
+<h2 id="四、缩进四个空格：一次真实的翻车"><a href="#四、缩进四个空格：一次真实的翻车" class="headerlink" title="四、缩进四个空格：一次真实的翻车"></a>四、缩进四个空格：一次真实的翻车</h2><p>这是本站踩过的最隐蔽的坑，因为它<strong>不报错</strong>。</p>
+<p><code>.note</code> 提示框是手写 HTML。HTML 有缩进习惯，于是很自然会写成这样：</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;div class=&quot;note note--warn&quot;&gt;恢复密钥找不到 = 数据全丢&lt;/div&gt;</span><br></pre></td></tr></table></div></div></div>
+
+<p>行首四个空格。构建正常，没有一行警告。页面出来是：</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&amp;lt;div class=&amp;quot;note note--warn&amp;quot;&amp;gt;恢复密钥找不到 = 数据全丢&amp;lt;/div&amp;gt;</span><br></pre></td></tr></table></div></div></div>
+
+<p>读者看到的是一串源码。</p>
+<p><img src="/Blog/images/layout/02-indent-trap.svg" alt="缩进事故对比：顶格写会被识别为 HTML 块正常渲染，缩进四个空格会被判定为代码块并把标签转义"></p>
+<p><em>图 3：同样的 HTML，只差行首四个空格。</em></p>
+<p>原因是 Markdown 的一条基础规则：<strong>行首 4 个空格或 1 个 Tab，等于“这是代码”</strong>。在 HTML 里缩进是对齐习惯，在 Markdown 里缩进是语法声明。</p>
+<p>我实测了边界，结论比“别缩进”更具体：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>顶格</td>
+<td>✓ 正常渲染成提示框</td>
+</tr>
+<tr>
+<td>缩进 1～3 个空格</td>
+<td>✓ 正常，3 格以内还是段落</td>
+</tr>
+<tr>
+<td>缩进 4 个空格</td>
+<td>✗ 变成代码块，标签被转义</td>
+</tr>
+<tr>
+<td>缩进 1 个 Tab</td>
+<td>✗ 同上</td>
+</tr>
+<tr>
+<td>列表项内缩进 4 格</td>
+<td>✓ 正常（在列表的缩进基准内）</td>
+</tr>
+<tr>
+<td>列表项内缩进 8 格</td>
+<td>✗ 超过基准，变代码块</td>
+</tr>
+</tbody></table></div>
+<p>最后两行容易被忽略：<strong>列表项里的缩进基准不是 4 格，是列表标记的位置</strong>。为了和列表文字对齐而缩进一层，很可能正好越界。</p>
+<div class="note note--warn"><span class="note-title">⚠️ 怎么发现</span>这种错本地预览也能看见——前提是你真的去看了页面，而不是只在编辑器里看源码。<strong>可靠的检查方式是构建后搜实体：</strong>在生成目录里搜 <code>&amp;lt;div</code>，搜到就说明有 HTML 被转义了。肉眼扫 25 篇文章是扫不出来的。</div>
+
+<h2 id="五、比缩进更隐蔽：提示框里的-Markdown-根本不解析"><a href="#五、比缩进更隐蔽：提示框里的-Markdown-根本不解析" class="headerlink" title="五、比缩进更隐蔽：提示框里的 Markdown 根本不解析"></a>五、比缩进更隐蔽：提示框里的 Markdown 根本不解析</h2><p>这个坑更难发现，因为<strong>看起来完全正常</strong>。</p>
+<p><code>.note</code> 是一整块 HTML。Markdown 遇到 HTML 块的处理方式是：<strong>整块透传，块内的 Markdown 语法一律不解析</strong>。所以下面这样写：</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&lt;div class=&quot;note note--tip&quot;&gt;</span><br><span class="line">    1. 先备份</span><br><span class="line">    2. 再动手</span><br><span class="line">&lt;/div&gt;</span><br></pre></td></tr></table></div></div></div>
+
+<p>页面上的效果是：两行并成一行，序号只是普通字符——</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">1. 先备份 2. 再动手</span><br></pre></td></tr></table></div></div></div>
+
+<p><code>1.</code> 不会变成列表项，<code>**加粗**</code> 也不会生效。</p>
+<p>同理，<code>**加粗**</code> 在提示框里也不会变成粗体。</p>
+<p>本站的处理办法有两层：</p>
+<ul>
+<li><strong>加粗</strong>：有一个 <code>before_post_render</code> 的脚本，在 marked 之前把 <code>.note</code> 块内的 <code>**x**</code> 转成 <code>&lt;strong&gt;x&lt;/strong&gt;</code>。全站 <strong>49 处</strong>靠它兜底</li>
+<li><strong>列表和表格</strong>：不用。需要列表，就把列表从提示框里拿出来，提示框只留一句话</li>
+</ul>
+<p>（实测 215 个提示框里，误用 Markdown 列表或表格的是 <strong>0 处</strong>——这条已经成了肌肉记忆。）</p>
+<p>脚本为什么必须挂在 <code>before_post_render</code>、不能挂在渲染完成之后：因为渲染完之后，<code>**</code> 早被配错了对，救不回来。</p>
+<h3 id="顺带一个：半角直引号会打乱加粗的配对"><a href="#顺带一个：半角直引号会打乱加粗的配对" class="headerlink" title="顺带一个：半角直引号会打乱加粗的配对"></a>顺带一个：半角直引号会打乱加粗的配对</h3><p><code>**</code> 能不能生效，取决于它左右两侧是什么字符。这里的问题出在<strong>英文直引号 <code>&quot;</code></strong> 上。实测这一行（注意用的是直引号）：</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">他说<strong>&quot;先备份&quot;</strong>，<strong>然后再动手</strong>。</span><br></pre></td></tr></table></div></div></div>
+
+<p>渲染出来是：</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;p&gt;他说<strong>&amp;quot;先备份&amp;quot;&lt;strong&gt;，&lt;/strong&gt;然后再动手</strong>。&lt;/p&gt;</span><br></pre></td></tr></table></div></div></div>
+
+<p>本该是两处独立的加粗，结果只配上了中间那个逗号——<strong>第一个 <code>**</code> 没生效，末尾还留下一个光秃秃的 <code>**</code></strong>。</p>
+<p>换成全角引号，同一句话立刻正常：</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">他说<strong>“先备份”</strong>，<strong>然后再动手</strong>。</span><br></pre></td></tr></table></div></div></div>
+
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;p&gt;他说&lt;strong&gt;“先备份”&lt;/strong&gt;，&lt;strong&gt;然后再动手&lt;/strong&gt;。&lt;/p&gt;</span><br></pre></td></tr></table></div></div></div>
+
+<div class="note note--tip"><span class="note-title">💡 一条规则管两个坑</span>中文稿子里用全角引号，不只是排版好看：它同时避开了<strong>加粗配对被打乱</strong>（本节）和<strong>开引号被转成右引号</strong>（下一节）这两件事。一改两得。</div>
+
+<h2 id="六、一个我还没解决的：引号"><a href="#六、一个我还没解决的：引号" class="headerlink" title="六、一个我还没解决的：引号"></a>六、一个我还没解决的：引号</h2><p>这一节是自曝。</p>
+<p>我最近才发现：这个站全站的引号是错的。</p>
+<p>实测生成目录：<code>”</code> 出现 <strong>1911 次</strong>，而 <code>“</code> 只有 <strong>79 次</strong>，22 个页面受影响。也就是说，<strong>几乎所有被引号括起来的中文，开头用的都是右引号</strong>。</p>
+<p>页面上的效果是：</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">他心想”大概是没变更”，就去干别的了。</span><br></pre></td></tr></table></div></div></div>
+
+<p>两端都是 <code>”</code>。</p>
+<p>根因在渲染器的 smartypants 规则——它把英文直引号 <code>&quot;</code> 转成中文弯引号时，用一条正则判断“这个引号是开还是闭”：</p>
+<div class="code-block" data-lang="js" data-file=""><div class="code-bar"><span class="code-lang">js</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">.<span class="title function_">replace</span>(<span class="regexp">/(^|[-\u2014/([&#123;\u2018\s])&quot;/g</span>, <span class="string">&#x27;$1&#x27;</span> + openDbl)  <span class="comment">// 开引号</span></span><br><span class="line">.<span class="title function_">replace</span>(<span class="regexp">/&quot;/g</span>, closeDbl)                                    <span class="comment">// 其余一律闭合</span></span><br></pre></td></tr></table></div></div></div>
+
+<p>开引号的合法前缀是：行首、空格、<code>-</code>、<code>—</code>、<code>/</code>、<code>(</code>、<code>[</code>、<code>&#123;</code>、<code>‘</code>。<strong>没有汉字。</strong> 于是中文正文里 <code>想&quot;大概</code> 这种位置，<code>&quot;</code> 前面是“想”，不匹配开引号规则，直接落进第二条——变成右引号。</p>
+<p>这个规则是为英文设计的，在中文语境下开引号彻底失效。</p>
+<p>两条修法：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>做法</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>源文件里直接写全角引号 <code>“”</code></td>
+<td>要改 25 篇正文；得先写个能跳过代码块和 HTML 属性的脚本</td>
+</tr>
+<tr>
+<td>B</td>
+<td>关掉 smartypants（<code>smartypants: false</code>）</td>
+<td>一秒生效，但中文里剩下半角直引号，视觉上更难看</td>
+</tr>
+</tbody></table></div>
+<p>我选 A，<strong>但还没做</strong>。因为这是一次涉及 25 篇正文的批量改写，跳过围栏代码块、行内代码、HTML 属性里的引号都需要判断——混在一次发文章里做，出错了排查成本太高。</p>
+<p>而且 A 还顺带解决了上一节那个加粗配对的问题：同一处改动，两个坑一起填。</p>
+<p>所以这一篇的源文件，我改用了全角引号。<strong>它自己是对的，前面 25 篇还不是。</strong></p>
+<h2 id="七、发布前检查清单"><a href="#七、发布前检查清单" class="headerlink" title="七、发布前检查清单"></a>七、发布前检查清单</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>怎么查</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正文有没有 h1</td>
+<td>搜行首 <code># </code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>有没有 HTML 被转义</td>
+<td>构建后搜 <code>&amp;lt;div</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>提示框里的加粗</td>
+<td>构建后搜 <code>**</code> 残留</td>
+<td>0</td>
+</tr>
+<tr>
+<td>提示框有没有误用 Markdown 列表</td>
+<td>搜 <code>.note</code> 块内的 <code>1. </code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>代码块是否都标了语言</td>
+<td>数开围栏与语言标记</td>
+<td>差值 0</td>
+</tr>
+<tr>
+<td>表格列宽是否失控</td>
+<td>看是否有超过 5 列的表</td>
+<td>0</td>
+</tr>
+<tr>
+<td>手写链接有没有 root 前缀</td>
+<td>站内 href 逐个核验</td>
+<td>全部 200</td>
+</tr>
+<tr>
+<td>构建是否确定</td>
+<td>连跑两次 generate，diff 文件数</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p>最后一条是第 4 篇留下的：如果两次构建产物不一致，说明有排序没定死，每次部署都会夹带假 diff。</p>
+<h2 id="这套规范的代价"><a href="#这套规范的代价" class="headerlink" title="这套规范的代价"></a>这套规范的代价</h2><p>写起来确实更啰嗦：提示框要手写 <code>&lt;div&gt;</code>，加粗在提示框里要写 <code>&lt;strong&gt;</code>，站内链接要贴完整地址。</p>
+<p>换来的是：<strong>这 25 个 md 文件，现在可以被拖进任何编辑器、任何生成器，继续用。</strong> 它们不依赖 Hexo、不依赖这个主题、不依赖我的服务器。</p>
+<p>一篇稿子的寿命通常比发布它的工具长。工具三年换一次，稿子要留十年——<strong>排版规范的本质，是让稿子活得比工具久。</strong></p>
+<p>下一篇进《<strong>图片工作流</strong>》：截图怎么拍、怎么压、SVG 和 WebP 怎么选、懒加载与图注规范，以及本站配图的体积实测数字。</p>
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li>《<a href="https://molunanli.github.io/Blog/2026/09/writing-publishing-manual/">mangaka 写作与发布手册</a>》——<strong>第 5 篇</strong>；新建、预览、发布的完整操作，本文是它的“写法”部分</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/one-click-deploy/">本地一键部署脚本：push 即上线</a>》——<strong>第 4 篇</strong>；文末“构建必须确定”那条检查项的来由</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/why-self-host-blog/">为什么 2026 年还要自己搭一个博客</a>》——<strong>第 1 篇</strong>；“低维护”在写作层面就是本文这些规则</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/no-domain-yet/">先不买域名，但把后路留好</a>》——<strong>第 3 篇</strong>；换域名时要全局替换的那 126 处链接，就是那篇留的后路</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/toc-overflow-fix/">文章目录超出后省略并加浮层提示</a>》——<strong>番外</strong>；另一次“页面看着正常但实际有问题”的排查</li>
+</ul>
+
+            </article>
+
+            <div class="share-row" id="shareRow">
+                <span class="share-label">分享这篇文章：</span>
+            </div>
+
+            <nav class="post-nav" id="postNav" aria-label="上下篇导航">
+                <span></span>
+                
+                    <a class="post-nav-item post-nav-item--next" href="/Blog/2026/11/one-click-deploy/">
+                        <span class="k">下一篇 →</span><span class="t">本地一键部署脚本：push 即上线</span>
+                    </a>
+                
+            </nav>
+
+            <!-- ---- 评论（Giscus：数据存于 GitHub Discussions） ---- -->
+            
+            
+            
+            <section class="card comments" aria-labelledby="commentTitle">
+                <h2 class="card-title" id="commentTitle" style="text-align:left">
+                    💬 读者留言
+                </h2>
+                <p style="margin:0 0 18px;font-size:.76rem;color:var(--ink-3)">
+                    评论由 GitHub Discussions 托管，需登录 GitHub 后参与（评论区的 +1 即点赞）。
+                </p>
+                <script src="https://giscus.app/client.js"
+                        data-repo="molunanli/Blog"
+                        data-repo-id="R_kgDOUMGUlQ"
+                        data-category="Announcements"
+                        data-category-id="DIC_kwDOUMGUlc4DEuis"
+                        data-mapping="pathname"
+                        data-strict="0"
+                        data-reactions-enabled="1"
+                        data-emit-metadata="0"
+                        data-input-position="bottom"
+                        data-theme="light"
+                        data-lang="zh-CN"
+                        data-loading="lazy"
+                        crossorigin="anonymous"
+                        async>
+                </script>
+            </section>
+            
+            
+        </div>
+
+        <!-- ============ 侧边栏 ============ -->
+        <aside class="sidebar toc-sticky" aria-label="文章侧边信息">
+
+            
+            <button class="toc-toggle-mobile" id="tocToggle" type="button" aria-expanded="false" aria-controls="tocPanel">
+                📑 目录导航 <span class="arrow" aria-hidden="true">▼</span>
+            </button>
+
+            <nav class="card toc-card toc-panel" id="tocPanel" aria-label="文章目录">
+                <h2 class="card-title">📑 目录</h2>
+                <div class="toc-list" id="tocList">
+                    
+                        <a class="toc-link toc-link--h2" href="#一、先认清一件事：稿子不归你管" title="一、先认清一件事：稿子不归你管" data-toc-text="一、先认清一件事：稿子不归你管">一、先认清一件事：稿子不归你管</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#二、标题层级：为什么正文里一个-h1-都没有" title="二、标题层级：为什么正文里一个 h1 都没有" data-toc-text="二、标题层级：为什么正文里一个 h1 都没有">二、标题层级：为什么正文里一个 h1 都没有</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#三、块的形态：别问“能不能用表格”" title="三、块的形态：别问“能不能用表格”" data-toc-text="三、块的形态：别问“能不能用表格”">三、块的形态：别问“能不能用表格”</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#表格：85-张" title="表格：85 张" data-toc-text="表格：85 张">表格：85 张</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#代码块：255-个" title="代码块：255 个" data-toc-text="代码块：255 个">代码块：255 个</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#提示框：215-个" title="提示框：215 个" data-toc-text="提示框：215 个">提示框：215 个</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#四、缩进四个空格：一次真实的翻车" title="四、缩进四个空格：一次真实的翻车" data-toc-text="四、缩进四个空格：一次真实的翻车">四、缩进四个空格：一次真实的翻车</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#五、比缩进更隐蔽：提示框里的-Markdown-根本不解析" title="五、比缩进更隐蔽：提示框里的 Markdown 根本不解析" data-toc-text="五、比缩进更隐蔽：提示框里的 Markdown 根本不解析">五、比缩进更隐蔽：提示框里的 Markdown 根本不解析</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#顺带一个：半角直引号会打乱加粗的配对" title="顺带一个：半角直引号会打乱加粗的配对" data-toc-text="顺带一个：半角直引号会打乱加粗的配对">顺带一个：半角直引号会打乱加粗的配对</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#六、一个我还没解决的：引号" title="六、一个我还没解决的：引号" data-toc-text="六、一个我还没解决的：引号">六、一个我还没解决的：引号</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#七、发布前检查清单" title="七、发布前检查清单" data-toc-text="七、发布前检查清单">七、发布前检查清单</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#这套规范的代价" title="这套规范的代价" data-toc-text="这套规范的代价">这套规范的代价</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#相关阅读" title="相关阅读" data-toc-text="相关阅读">相关阅读</a>
+                    
+                </div>
+            </nav>
+            
+
+            
+            <section class="card" aria-labelledby="relTitle">
+                <h2 class="card-title" id="relTitle">📎 相关文章</h2>
+                <ul class="related-list" id="relatedList">
+                    
+                        <li><a href="/Blog/2026/11/one-click-deploy/">本地一键部署脚本：push 即上线</a></li>
+                    
+                        <li><a href="/Blog/2026/11/no-domain-yet/">先不买域名，但把后路留好</a></li>
+                    
+                        <li><a href="/Blog/2026/11/why-self-host-blog/">为什么 2026 年还要自己搭一个博客：三笔账算完再决定</a></li>
+                    
+                        <li><a href="/Blog/2026/09/publish-hexo-theme/">把你的 Hexo 主题发布出去：GitHub + npm + 官方主题列表，小白完整指南</a></li>
+                    
+                </ul>
+            </section>
+            
+
+            <section class="card" aria-labelledby="authorTitle">
+                <h2 class="card-title" id="authorTitle">✍️ 关于作者</h2>
+                <div class="profile-avatar" style="width:76px;height:76px;font-size:2.3rem" aria-hidden="true">🐱</div>
+                <p class="profile-name" style="text-align:center">博主</p>
+                <p class="profile-role" style="text-align:center">BLOGGER</p>
+                <p class="profile-bio" style="text-align:center;font-size:.82rem">这里是作者简介。
+用一两句话介绍你自己，或者这个博客打算写些什么。
+</p>
+                <p style="text-align:center;margin-top:12px">
+                    <a class="link-more" href="/Blog/about">▶ 了解更多</a>
+                </p>
+            </section>
+
+        </aside>
+    </div>
+</div>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="shell">
+        <div class="footer-grid">
+            <div>
+                <span class="footer-h">关于本站</span>
+                <p style="font-size:.88rem;color:var(--ink-2);line-height:1.8">
+                    这里是页脚简介。用一两句话说明这个博客的内容方向，
+让读者一眼知道这里在写什么。
+
+                </p>
+                <p style="margin-top:12px">
+                    <span class="footer-seal" aria-hidden="true">我的<br>博客</span>
+                </p>
+            </div>
+            <div>
+                <span class="footer-h">快速导航</span>
+                <nav class="footer-list" aria-label="页脚导航">
+                    
+                        
+                        <a href="/Blog/">首页</a>
+                    
+                        
+                        <a href="/Blog/archives">归档</a>
+                    
+                        
+                        <a href="/Blog/tags">标签</a>
+                    
+                        
+                        <a href="/Blog/categories">分类</a>
+                    
+                        
+                        <a href="/Blog/about">关于</a>
+                    
+                </nav>
+            </div>
+            <div>
+                <span class="footer-h">热门分类</span>
+                <nav class="footer-list" aria-label="分类导航">
+                    
+                        <a href="/Blog/categories/%E7%94%B5%E8%84%91%E7%BB%B4%E4%BF%AE/">电脑维修</a>
+                    
+                        <a href="/Blog/categories/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">使用指南</a>
+                    
+                </nav>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <span>&copy; 2026 我的博客 — 保持热爱，持续记录。</span>
+            <span>Made with Hexo</span>
+        </div>
+    </div>
+</footer>
+
+<div class="fabs">
+    <button class="fab fab--top" id="topBtn" type="button" data-tip="回到顶部" title="回到顶部" aria-label="回到顶部" aria-hidden="true">⬆</button>
+    <button class="fab" id="fabSearch" type="button" data-tip="搜索文章" title="搜索文章" aria-label="搜索文章">🔍</button>
+</div>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="站内搜索" aria-hidden="true">
+    <div class="search-panel">
+        <div class="search-field">
+            <span aria-hidden="true" style="font-size:1.1rem">🔍</span>
+            <input class="search-input" id="searchInput" type="search" placeholder="搜索文章标题、标签或关键词…" aria-label="搜索关键词" autocomplete="off">
+            <button class="icon-btn" id="searchClose" type="button" aria-label="关闭搜索">✕</button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-hint">
+            <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+            <span><kbd>Enter</kbd> 打开</span>
+            <span><kbd>Esc</kbd> 关闭</span>
+            <span><kbd>Ctrl</kbd>+<kbd>K</kbd> 随时唤起</span>
+        </div>
+    </div>
+</div>
+
+
+<script src="/Blog/js/app.js" defer></script>
+</body>
+</html>
