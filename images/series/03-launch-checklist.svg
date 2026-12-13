@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 384" role="img" aria-label="上线前的八项自检：首页列表、文章详情、图片、代码块、站内链接、搜索、手机宽度、评论区">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .box { fill: #fffdf6; stroke: #8a8175; stroke-width: 1.5; }
+    .it { font-size: 11.5px; fill: #1c1a17; }
+    .no { font-size: 10.5px; font-weight: 700; fill: #b02f2f; }
+    .sm { font-size: 10px; fill: #8a8175; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .div { stroke: #e5dcc9; stroke-width: 1; }
+  </style>
+
+  <rect class="bg" width="680" height="384"/>
+
+  <text class="t th" x="30" y="36">上线前，这八件事一件一件过</text>
+  <text class="t ts" x="30" y="58">过了前两条叫“能打开”，八条全过才叫“上线了”</text>
+
+  <line class="div" x1="30" y1="76" x2="646" y2="76"/>
+
+  <!-- 左列 -->
+  <rect class="box" x="30" y="98" width="17" height="17" rx="3"/>
+  <text class="t it" x="57" y="112">首页能打开，新文章在列表里</text>
+
+  <rect class="box" x="30" y="160" width="17" height="17" rx="3"/>
+  <text class="t it" x="57" y="174">文章详情页的 URL 是对的</text>
+
+  <rect class="box" x="30" y="222" width="17" height="17" rx="3"/>
+  <text class="t it" x="57" y="236">图片显示出来了，不是裂图</text>
+
+  <rect class="box" x="30" y="284" width="17" height="17" rx="3"/>
+  <text class="t it" x="57" y="298">代码块没变成转义源码</text>
+  <text class="t sm" x="57" y="314">搜 &amp;lt;div 能查出来</text>
+
+  <!-- 右列 -->
+  <rect class="box" x="356" y="98" width="17" height="17" rx="3"/>
+  <text class="t it" x="383" y="112">站内链接点下去不出 404</text>
+  <text class="t sm" x="383" y="128">手写的 href 最容易漏</text>
+
+  <rect class="box" x="356" y="160" width="17" height="17" rx="3"/>
+  <text class="t it" x="383" y="174">搜索能搜到文章标题</text>
+
+  <rect class="box" x="356" y="222" width="17" height="17" rx="3"/>
+  <text class="t it" x="383" y="236">手机上不横向滚动</text>
+  <text class="t sm" x="383" y="252">代码块和宽表格是重灾区</text>
+
+  <rect class="box" x="356" y="284" width="17" height="17" rx="3"/>
+  <text class="t it" x="383" y="298">评论框能加载出来</text>
+  <text class="t sm" x="383" y="314">没加载 = 这篇永远没人留言</text>
+
+  <line class="div" x1="30" y1="332" x2="646" y2="332"/>
+
+  <text class="t ft" x="30" y="358">最容易被跳过的是最后一条：评论框坏着，页面照样“看起来正常”，只是安静得可疑。</text>
+</svg>

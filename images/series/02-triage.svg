@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 344" role="img" aria-label="读者分诊：还没有站的从第 1 篇开始，站能打开但发文章累的从第 4 篇开始，只想解决具体问题的直接查表">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .q { font-size: 13.5px; font-weight: 700; fill: #fffdf6; }
+    .top { fill: #4c463e; }
+    .card { fill: #fffdf6; stroke: #e0d6c0; stroke-width: 1.5; }
+    .ct { font-size: 12.5px; font-weight: 700; }
+    .cd { font-size: 10.5px; fill: #4c463e; }
+    .path { font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    .ar { stroke: #b9ae98; stroke-width: 1.6; fill: none; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .c1 { fill: #2f5d8a; }
+    .c2 { fill: #4f7f47; }
+    .c3 { fill: #a87c1c; }
+  </style>
+
+  <rect class="bg" width="680" height="344"/>
+
+  <text class="t th" x="30" y="36">先认领一个身份，再决定从哪读</text>
+  <text class="t ts" x="30" y="58">同一个系列，三种读法都能走通；只有一种不建议——从第一篇顺着读到第十二篇</text>
+
+  <!-- 顶部问题 -->
+  <rect class="top" x="190" y="78" width="300" height="46" rx="8"/>
+  <text class="t q" x="340" y="107" text-anchor="middle">你现在处在哪一步？</text>
+
+  <path class="ar" d="M340 124 v14"/>
+  <path class="ar" d="M340 132 h-226 v14"/>
+  <path class="ar" d="M340 138 v10"/>
+  <path class="ar" d="M340 132 h226 v14"/>
+  <path class="ar" d="M108 142 l6 8 6 -8" fill="#b9ae98" stroke="none"/>
+  <path class="ar" d="M340 146 l6 8 6 -8" fill="#b9ae98" stroke="none"/>
+  <path class="ar" d="M560 142 l6 8 6 -8" fill="#b9ae98" stroke="none"/>
+
+  <!-- 卡 1 -->
+  <rect class="card" x="30" y="162" width="196" height="130" rx="8"/>
+  <text class="t ct c1" x="44" y="188">还没有站</text>
+  <text class="t cd" x="44" y="210">先花十分钟算三笔账，</text>
+  <text class="t cd" x="44" y="226">再决定要不要动手。</text>
+  <text class="t path c1" x="44" y="254">1 → 2 → 3 → 4</text>
+  <text class="t cd" x="44" y="276">拿到一个能打开的站</text>
+
+  <!-- 卡 2 -->
+  <rect class="card" x="242" y="162" width="196" height="130" rx="8"/>
+  <text class="t ct c2" x="256" y="188">能打开，但发文章累</text>
+  <text class="t cd" x="256" y="210">每次五条命令、还怕推错，</text>
+  <text class="t cd" x="256" y="226">直接看第 4 篇。</text>
+  <text class="t path c2" x="256" y="254">4 → 6 → 7</text>
+  <text class="t cd" x="256" y="276">拿到一条命令和排版规范</text>
+
+  <!-- 卡 3 -->
+  <rect class="card" x="454" y="162" width="196" height="130" rx="8"/>
+  <text class="t ct c3" x="468" y="188">只想解决一个问题</text>
+  <text class="t cd" x="468" y="210">不必按顺序读，直接翻</text>
+  <text class="t cd" x="468" y="226">第二节的表。</text>
+  <text class="t path c3" x="468" y="254">按症状查</text>
+  <text class="t cd" x="468" y="276">五分钟内找到那一篇</text>
+
+  <text class="t ft" x="30" y="322">顺读也不是不行，只是这八篇里有一半你当下用不到——先解决眼前的问题，读起来更有劲。</text>
+</svg>

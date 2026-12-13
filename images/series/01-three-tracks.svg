@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 412" role="img" aria-label="独立博客实战的三条线：上线线 1 到 4 解决能不能打开，内容线 5 到 7 解决写起来顺不顺，体验线 8 到 12 解决读者留不留得住">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .ln1 { font-size: 13px; font-weight: 700; fill: #2f5d8a; }
+    .ln2 { font-size: 13px; font-weight: 700; fill: #4f7f47; }
+    .ln3 { font-size: 13px; font-weight: 700; fill: #a87c1c; }
+    .rg { font-size: 10px; fill: #8a8175; }
+    .ds { font-size: 10.5px; fill: #4c463e; }
+    .n { font-size: 12px; font-weight: 700; fill: #fffdf6; }
+    .nw { font-size: 12px; font-weight: 700; fill: #9c9285; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .ln { stroke: #e5dcc9; stroke-width: 1; }
+    .c1 { fill: #2f5d8a; }
+    .c2 { fill: #4f7f47; }
+    .c3 { fill: #c9962a; }
+    .empty { fill: #f2ece0; stroke: #c9bda3; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .rail { stroke: #d8cdb6; stroke-width: 2; }
+  </style>
+
+  <rect class="bg" width="680" height="412"/>
+
+  <text class="t th" x="30" y="36">三条线：先能打开，再写得顺，最后留得住</text>
+  <text class="t ts" x="30" y="58">读完的顺序是 1 → 8，但你可以从任意一条线切进去</text>
+
+  <!-- 上线线 -->
+  <text class="t ln1" x="30" y="104">上线线</text>
+  <text class="t rg" x="30" y="120">#1 ~ #4</text>
+  <text class="t ds" x="30" y="140">站能不能打开</text>
+  <text class="t ds" x="30" y="156">已经全部完成</text>
+  <line class="rail" x1="234" y1="128" x2="586" y2="128"/>
+  <circle class="c1" cx="250" cy="128" r="16"/>
+  <text class="t n" x="250" y="133" text-anchor="middle">1</text>
+  <circle class="c1" cx="362" cy="128" r="16"/>
+  <text class="t n" x="362" y="133" text-anchor="middle">2</text>
+  <circle class="c1" cx="474" cy="128" r="16"/>
+  <text class="t n" x="474" y="133" text-anchor="middle">3</text>
+  <circle class="c1" cx="586" cy="128" r="16"/>
+  <text class="t n" x="586" y="133" text-anchor="middle">4</text>
+
+  <line class="ln" x1="30" y1="180" x2="646" y2="180"/>
+
+  <!-- 内容线 -->
+  <text class="t ln2" x="30" y="212">内容线</text>
+  <text class="t rg" x="30" y="228">#5 ~ #7</text>
+  <text class="t ds" x="30" y="248">写起来顺不顺</text>
+  <text class="t ds" x="30" y="264">已经全部完成</text>
+  <line class="rail" x1="234" y1="236" x2="474" y2="236"/>
+  <circle class="c2" cx="250" cy="236" r="16"/>
+  <text class="t n" x="250" y="241" text-anchor="middle">5</text>
+  <circle class="c2" cx="362" cy="236" r="16"/>
+  <text class="t n" x="362" y="241" text-anchor="middle">6</text>
+  <circle class="c2" cx="474" cy="236" r="16"/>
+  <text class="t n" x="474" y="241" text-anchor="middle">7</text>
+
+  <line class="ln" x1="30" y1="288" x2="646" y2="288"/>
+
+  <!-- 体验线 -->
+  <text class="t ln3" x="30" y="320">体验线</text>
+  <text class="t rg" x="30" y="336">#8 ~ #12</text>
+  <text class="t ds" x="30" y="356">读者留不留得住</text>
+  <text class="t ds" x="30" y="372">第 8 篇已发，9 起待写</text>
+  <line class="rail" x1="234" y1="344" x2="586" y2="344"/>
+  <circle class="c3" cx="250" cy="344" r="16"/>
+  <text class="t n" x="250" y="349" text-anchor="middle">8</text>
+  <circle class="empty" cx="334" cy="344" r="16"/>
+  <text class="t nw" x="334" y="349" text-anchor="middle">9</text>
+  <circle class="empty" cx="418" cy="344" r="16"/>
+  <text class="t nw" x="418" y="349" text-anchor="middle">10</text>
+  <circle class="empty" cx="502" cy="344" r="16"/>
+  <text class="t nw" x="502" y="349" text-anchor="middle">11</text>
+  <circle class="empty" cx="586" cy="344" r="16"/>
+  <text class="t nw" x="586" y="349" text-anchor="middle">12</text>
+
+  <text class="t ft" x="30" y="398">前一条线走不通，后一条线的内容就没有意义——所以顺序是建议，依赖是硬的。</text>
+</svg>
