@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 424" role="img" aria-label="静态站搜索的三条路：纯前端 JSON 索引、构建期倒排索引、第三方搜索服务，三者把复杂度分别放在客户端、构建流程和服务端">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .card { fill: #fffdf6; stroke: #e0d6c0; stroke-width: 1.5; }
+    .bar1 { fill: #2f5d8a; }
+    .bar2 { fill: #a87c1c; }
+    .bar3 { fill: #6b6459; }
+    .nm { font-size: 12px; font-weight: 700; fill: #fffdf6; }
+    .how { font-size: 10px; fill: #4c463e; }
+    .k { font-size: 9px; font-weight: 700; fill: #8a8175; }
+    .v { font-size: 10px; font-weight: 700; }
+    .ln { stroke: #e5dcc9; stroke-width: 1; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+  </style>
+
+  <rect class="bg" width="680" height="424"/>
+
+  <text class="t th" x="30" y="36">三条路，区别只在复杂度放在哪</text>
+  <text class="t ts" x="30" y="58">没有一条是免费的中文搜索：要么自己扛体积，要么自己扛构建，要么交给别人</text>
+
+  <!-- 卡 1 -->
+  <rect class="card" x="30" y="76" width="196" height="286" rx="8"/>
+  <rect class="bar1" x="30" y="76" width="196" height="34" rx="8"/>
+  <rect class="bar1" x="30" y="96" width="196" height="14"/>
+  <text class="t nm" x="42" y="98">① 纯前端 JSON（本站）</text>
+  <text class="t how" x="42" y="132">构建时导出 JSON，浏览器</text>
+  <text class="t how" x="42" y="148">取回后在内存里 indexOf。</text>
+  <line class="ln" x1="42" y1="162" x2="214" y2="162"/>
+  <text class="t k" x="42" y="182">下载量</text>
+  <text class="t v" x="42" y="198" style="fill:#2f5d8a">11.8 K ～ 324 K</text>
+  <text class="t k" x="42" y="222">搜正文</text>
+  <text class="t v" x="42" y="238" style="fill:#b02f2f">看你截多少</text>
+  <text class="t k" x="42" y="262">中文</text>
+  <text class="t v" x="42" y="278" style="fill:#b02f2f">子串匹配，不分词</text>
+  <text class="t k" x="42" y="302">代价</text>
+  <text class="t v" x="42" y="318" style="fill:#3f6b38">零依赖、零成本</text>
+
+  <!-- 卡 2 -->
+  <rect class="card" x="240" y="76" width="196" height="286" rx="8"/>
+  <rect class="bar2" x="240" y="76" width="196" height="34" rx="8"/>
+  <rect class="bar2" x="240" y="96" width="196" height="14"/>
+  <text class="t nm" x="252" y="98">② 构建期倒排索引</text>
+  <text class="t how" x="252" y="132">用 lunr / FlexSearch 在</text>
+  <text class="t how" x="252" y="148">Node 里建好索引再发出去。</text>
+  <line class="ln" x1="252" y1="162" x2="424" y2="162"/>
+  <text class="t k" x="252" y="182">下载量</text>
+  <text class="t v" x="252" y="198" style="fill:#a87c1c">通常比原文更大</text>
+  <text class="t k" x="252" y="222">搜正文</text>
+  <text class="t v" x="252" y="238" style="fill:#3f6b38">能，而且快</text>
+  <text class="t k" x="252" y="262">中文</text>
+  <text class="t v" x="252" y="278" style="fill:#b02f2f">要分词器或 n-gram</text>
+  <text class="t k" x="252" y="302">代价</text>
+  <text class="t v" x="252" y="318" style="fill:#a87c1c">构建依赖 + 变慢</text>
+
+  <!-- 卡 3 -->
+  <rect class="card" x="450" y="76" width="196" height="286" rx="8"/>
+  <rect class="bar3" x="450" y="76" width="196" height="34" rx="8"/>
+  <rect class="bar3" x="450" y="96" width="196" height="14"/>
+  <text class="t nm" x="462" y="98">③ 第三方搜索服务</text>
+  <text class="t how" x="462" y="132">索引放服务端，页面只挂</text>
+  <text class="t how" x="462" y="148">一个查询框和一段脚本。</text>
+  <line class="ln" x1="462" y1="162" x2="634" y2="162"/>
+  <text class="t k" x="462" y="182">下载量</text>
+  <text class="t v" x="462" y="198" style="fill:#3f6b38">≈ 0（索引在远端）</text>
+  <text class="t k" x="462" y="222">搜正文</text>
+  <text class="t v" x="462" y="238" style="fill:#3f6b38">能，还能纠错</text>
+  <text class="t k" x="462" y="262">中文</text>
+  <text class="t v" x="462" y="278" style="fill:#3f6b38">平台替你分词</text>
+  <text class="t k" x="462" y="302">代价</text>
+  <text class="t v" x="462" y="318" style="fill:#b02f2f">外链脚本、账号、隐私</text>
+
+  <text class="t ft" x="30" y="386">对 27 篇文章这样的量级，①的体积完全可控；到几百篇、或者非要搜正文，再考虑往上换。</text>
+  <text class="t ft" x="30" y="408">先选路，再调参数。反过来做，就是在一条错的路上反复优化。</text>
+</svg>

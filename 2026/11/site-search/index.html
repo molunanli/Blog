@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>站内搜索：12.7 万字里，只有 2.5% 搜得到 · 我的博客</title>
+<meta name="description" content="我用自己博客的搜索框搜「分区表」，0 条结果——可站里有好几篇在讲硬盘分区。不是搜索坏了，是索引里根本没有正文：27 篇文章、12.7 万字，进索引的只有每篇开头 120 字。这篇把这件事摊开：索引结构、12 组真实查询的命中结果、把截断改成 1200 后体积与命中率的变化，以及中文分词为什么在静态">
+<meta name="theme-color" content="#f7f1e3">
+
+<!-- 防主题闪烁：在任何渲染前确定主题 -->
+<script>
+(function () {
+    var k = 'manga-blog-theme';
+    var saved = null;
+    try { saved = localStorage.getItem(k); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Blog/css/style.css">
+<link rel="alternate" href="/Blog/atom.xml" title="我的博客" type="application/atom+xml">
+<script>window.SEARCH_JSON_URL = '/Blog/search.json';</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body data-root="/Blog/">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+    <div class="shell">
+        <nav class="navbar" aria-label="主导航">
+            <a class="brand" href="/Blog/" aria-label="我的博客 首页">
+                <span class="brand-seal" aria-hidden="true">博客</span>
+                我的博客
+            </a>
+
+            <ul class="nav-links">
+                
+                    
+                    <li><a href="/Blog/" data-nav="/">首页</a></li>
+                
+                    
+                    <li><a href="/Blog/archives" data-nav="/archives">归档</a></li>
+                
+                    
+                    <li><a href="/Blog/tags" data-nav="/tags">标签</a></li>
+                
+                    
+                    <li><a href="/Blog/categories" data-nav="/categories">分类</a></li>
+                
+                    
+                    <li><a href="/Blog/about" data-nav="/about">关于</a></li>
+                
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchBtn" type="button" aria-label="搜索文章" title="搜索（Ctrl / ⌘ + K）">🔍</button>
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="切换至暗色模式" aria-pressed="false" title="切换至暗色模式">🌙</button>
+                <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">☰</button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<nav class="drawer" id="drawer" aria-label="移动端导航" aria-hidden="true">
+    <div class="drawer-head">
+        <span class="drawer-title">📖 目录导航</span>
+        <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭菜单">✕</button>
+    </div>
+    
+        
+        <a href="/Blog/" data-nav="/">首页</a>
+    
+        
+        <a href="/Blog/archives" data-nav="/archives">归档</a>
+    
+        
+        <a href="/Blog/tags" data-nav="/tags">标签</a>
+    
+        
+        <a href="/Blog/categories" data-nav="/categories">分类</a>
+    
+        
+        <a href="/Blog/about" data-nav="/about">关于</a>
+    
+    <p class="drawer-note">我的博客 — 日式漫画风 · Hexo 主题</p>
+</nav>
+
+
+
+<main class="site-main" id="articleRoot"
+      data-post-id="site-search"
+      data-post-title="站内搜索：12.7 万字里，只有 2.5% 搜得到"
+      data-post-likes="0">
+
+    
+
+<script>
+    /* 供 app.js 的目录滚动高亮使用（headings 由模板计算） */
+    var headings = [{"level":"2","id":"一、先看它到底能搜什么","text":"一、先看它到底能搜什么"},{"level":"3","id":"12-组查询的真实结果","text":"12 组查询的真实结果"},{"level":"2","id":"二、为什么只有-120-字","text":"二、为什么只有 120 字"},{"level":"3","id":"关键是「什么时候下载」","text":"关键是「什么时候下载」"},{"level":"2","id":"三、把截断从-120-改成-1200","text":"三、把截断从 120 改成 1200"},{"level":"2","id":"四、三条路，复杂度放在哪","text":"四、三条路，复杂度放在哪"},{"level":"2","id":"五、中文分词：静态站上永远是个妥协","text":"五、中文分词：静态站上永远是个妥协"},{"level":"2","id":"六、这篇写完，我没改代码","text":"六、这篇写完，我没改代码"},{"level":"2","id":"七、检查清单：怎么验证你的搜索是真的能搜","text":"七、检查清单：怎么验证你的搜索是真的能搜"},{"level":"2","id":"相关阅读","text":"相关阅读"}];
+</script>
+
+<div class="shell">
+    <nav class="crumbs" aria-label="面包屑导航">
+        <a href="/Blog/">首页</a><span class="sep" aria-hidden="true">›</span>
+        
+            <a href="/Blog/categories/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">使用指南</a><span class="sep" aria-hidden="true">›</span>
+        
+        <span id="crumbCurrent">站内搜索：12.7 万字里，只有 2.5% 搜得到</span>
+    </nav>
+</div>
+
+<div class="shell">
+    <div class="grid grid--sidebar">
+
+        <!-- ============ 正文 ============ -->
+        <div class="stack">
+            <section class="article-head" id="articleHead">
+                
+                    <a class="chip chip--cat" href="/Blog/categories/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">使用指南</a>
+                
+                <h1 class="article-title">站内搜索：12.7 万字里，只有 2.5% 搜得到</h1>
+                <div class="article-meta">
+                    <span>✍️ 博主</span>
+                    <span>📅 令和8年11月10日</span>
+                    <span>⏱ 阅读约 20 分钟</span>
+                    
+                    
+                </div>
+                <div class="tag-list" style="margin-top:14px">
+                    
+                        <a class="tag-chip" href="/Blog/tags/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2/">#独立博客</a>
+                    
+                        <a class="tag-chip" href="/Blog/tags/%E6%95%99%E7%A8%8B/">#教程</a>
+                    
+                        <a class="tag-chip" href="/Blog/tags/Hexo/">#Hexo</a>
+                    
+                </div>
+            </section>
+
+            <article class="card article-body" id="articleBody">
+                <div class="note note--tip"><span class="note-title">📚 独立博客实战 · 第 8 篇（体验线开篇）</span>上线线（第 1~4 篇）解决“能不能打开”，内容线（第 5~7 篇）解决“写起来顺不顺”，从这里开始解决“读者留不留得住”——搜索、评论、目录、订阅。第一篇是搜索，因为它最容易被做出来、也最容易被做错。</div>
+
+<p>先用一句话说清这篇的结论：</p>
+<p><strong>我用自己博客的搜索框搜「分区表」，一条讲分区的文章都没搜到。</strong></p>
+<p>而站里明明有好几篇文章在讲硬盘分区。</p>
+<p>不是搜索功能坏了。是索引里<strong>根本没有正文</strong>。</p>
+<h2 id="一、先看它到底能搜什么"><a href="#一、先看它到底能搜什么" class="headerlink" title="一、先看它到底能搜什么"></a>一、先看它到底能搜什么</h2><p>本站的搜索索引是一个 16 KB 的 JSON 文件，27 条（写这篇时的数字；本文发出去之后是 28 条），每篇文章一条。结构是这样的：</p>
+<div class="code-block" data-lang="json" data-file=""><div class="code-bar"><span class="code-lang">json</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;title&quot;</span><span class="punctuation">:</span> <span class="string">&quot;图片工作流：49 张配图，一共 189 KB&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;url&quot;</span><span class="punctuation">:</span> <span class="string">&quot;/Blog/2026/11/image-workflow/&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;excerpt&quot;</span><span class="punctuation">:</span> <span class="string">&quot;这个站 49 张配图加起来 189 KB，平均一张 3.9 KB……&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;category&quot;</span><span class="punctuation">:</span> <span class="string">&quot;使用指南&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;tags&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;Hexo&quot;</span><span class="punctuation">,</span> <span class="string">&quot;教程&quot;</span><span class="punctuation">,</span> <span class="string">&quot;独立博客&quot;</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;date&quot;</span><span class="punctuation">:</span> <span class="string">&quot;2026-11-09T12:00:00.000Z&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;readTime&quot;</span><span class="punctuation">:</span> <span class="number">19</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></div></div></div>
+
+<p>可以看到，除了标题、分类、标签这几个极短的字段，<strong>唯一有实质内容的就是 <code>excerpt</code></strong>。</p>
+<p>而 <code>excerpt</code> 是怎么来的？主题的生成器里是这一行：</p>
+<div class="code-block" data-lang="js" data-file=""><div class="code-bar"><span class="code-lang">js</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">excerpt</span>: <span class="title function_">strip</span>(p.<span class="property">excerpt</span>).<span class="title function_">substring</span>(<span class="number">0</span>, <span class="number">120</span>) || plain.<span class="title function_">substring</span>(<span class="number">0</span>, <span class="number">120</span>)</span><br></pre></td></tr></table></div></div></div>
+
+<p><strong>每篇只取 120 个字。</strong></p>
+<p>也就是说：一篇 4,763 字的文章，进了索引的是开头 120 字，剩下 4,643 字，搜索永远够不着。</p>
+<p><img src="/Blog/images/search/01-coverage.svg" alt="索引覆盖率示意：一篇 4763 字的文章只有开头 120 字进索引，搜索框搜不到剩下 97.5% 的正文"></p>
+<p><em>图 1：按真实比例画的。绿色那一小块就是 120 字所占的宽度——不到一根小指那么宽。</em></p>
+<h3 id="12-组查询的真实结果"><a href="#12-组查询的真实结果" class="headerlink" title="12 组查询的真实结果"></a>12 组查询的真实结果</h3><p>光看代码不够直观。我用和前端完全相同的匹配逻辑（<code>haystack.indexOf(kw)</code>，全部转小写），拿 12 个词实测了一遍：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>查询</th>
+<th>命中</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>恢复</code></td>
+<td>2 条</td>
+<td>出现在某篇的摘要里</td>
+</tr>
+<tr>
+<td><code>数据恢复</code></td>
+<td>0 条</td>
+<td>摘要里没有这四个字连写</td>
+</tr>
+<tr>
+<td><code>恢复数据</code></td>
+<td>0 条</td>
+<td>字序相反，子串匹配必然搜不到</td>
+</tr>
+<tr>
+<td><code>分区表</code></td>
+<td><strong>0 条</strong></td>
+<td>只在正文出现</td>
+</tr>
+<tr>
+<td><code>MBR</code> &#x2F; <code>mbr</code></td>
+<td><strong>0 条</strong></td>
+<td>只在正文出现</td>
+</tr>
+<tr>
+<td><code>备份 恢复</code></td>
+<td>0 条</td>
+<td>整个字符串当一个子串，不支持多词</td>
+</tr>
+<tr>
+<td><code>Hexo</code></td>
+<td>10 条</td>
+<td>命中的是标签</td>
+</tr>
+<tr>
+<td><code>的</code></td>
+<td>27 条</td>
+<td>单字，全部命中——纯噪声</td>
+</tr>
+<tr>
+<td><code>固态硬盘</code></td>
+<td><strong>0 条</strong></td>
+<td>只在正文出现</td>
+</tr>
+<tr>
+<td><code>SSD</code></td>
+<td><strong>0 条</strong></td>
+<td>只在正文出现</td>
+</tr>
+<tr>
+<td><code>蓝屏 0x0000007B</code></td>
+<td>0 条</td>
+<td>报错码在正文里</td>
+</tr>
+</tbody></table></div>
+<p>这组结果里最刺眼的是：<strong>站内所有关于硬盘、SSD、分区的术语，一个都搜不到。</strong></p>
+<p>而 <code>的</code> 能搜出全部 27 篇。一个搜索引擎只能搜到虚词，等于没有搜索。</p>
+<div class="note note--info"><span class="note-title">📌 发布后复测：这篇把自己搜出来了</span>上面这组数字是写这篇<strong>之前</strong>测的。这篇发出去之后，索引多了一条——就是本文，而它的摘要里恰好有「分区表」这三个字。于是同一个查询变成了：<strong>「分区表」1 条，而那一条就是你现在读的这篇</strong>；「的」从 27 条变 28 条，「Hexo」从 10 条变 11 条。<br /><br />这个变化本身就是证据：加一篇文章，所有单字查询统统 +1，跟文章有多长毫无关系——因为进索引的只有每篇那 120 字。它搜到了自己，仍然没搜到那些真正讲分区的文章。</div>
+
+<div class="note note--warn"><span class="note-title">⚠️ 这不是本站独有的问题</span>几乎所有“Hexo 搜索教程”给出的方案都是这个结构——<code>hexo-generator-searchdb</code> 或主题自带的生成器，默认都只导出摘要。你以为装了一个搜索功能，实际上装了一个<strong>“标题与摘要检索”</strong>。差别在平时感觉不到，直到你真的想找某句话。</div>
+
+<h2 id="二、为什么只有-120-字"><a href="#二、为什么只有-120-字" class="headerlink" title="二、为什么只有 120 字"></a>二、为什么只有 120 字</h2><p>原因只有两个字：<strong>体积</strong>。</p>
+<p>索引是要发到浏览器的。正文全部塞进去会有多大？实测：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>体积</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正文纯文本（去掉代码块与标记）</td>
+<td>127,849 字</td>
+</tr>
+<tr>
+<td>只存摘要（现状）</td>
+<td>11.8 KB</td>
+</tr>
+<tr>
+<td>存全文</td>
+<td><strong>324.1 KB</strong></td>
+</tr>
+</tbody></table></div>
+<p>全文是摘要的 <strong>27 倍</strong>。</p>
+<p>而这个站的托管（GitHub Pages）<strong>不对 JSON 做 gzip</strong>——我用 <code>curl -I</code> 看过，<code>Content-Length</code> 就是原始大小 16,231 字节，一个字节没压。所以那 324 KB 会实打实地变成用户的流量。</p>
+<p>“27 倍”听起来很吓人。但先别急，有个前提被忽略了。</p>
+<h3 id="关键是「什么时候下载」"><a href="#关键是「什么时候下载」" class="headerlink" title="关键是「什么时候下载」"></a>关键是「什么时候下载」</h3><p>这个索引<strong>不在首屏加载</strong>。</p>
+<p>前端的实现是先判断，等你真的点了搜索按钮才去 <code>fetch</code>：</p>
+<div class="code-block" data-lang="js" data-file=""><div class="code-bar"><span class="code-lang">js</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> searchIndex = <span class="literal">null</span>, indexPending = <span class="literal">null</span>;</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">loadIndex</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (searchIndex) <span class="keyword">return</span> <span class="title class_">Promise</span>.<span class="title function_">resolve</span>(searchIndex);   <span class="comment">// 只加载一次</span></span><br><span class="line">  <span class="keyword">if</span> (indexPending) <span class="keyword">return</span> indexPending;</span><br><span class="line">  <span class="keyword">var</span> url = <span class="variable language_">window</span>.<span class="property">SEARCH_JSON_URL</span> || <span class="string">&#x27;/search.json&#x27;</span>;</span><br><span class="line">  indexPending = <span class="title function_">fetch</span>(url) <span class="comment">/* ... */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></div></div></div>
+
+<p>写文章的人和偶尔来查资料的读者，可能一次都不会点开搜索框。<strong>点开的人，是为了找东西，多等 324 KB 是完全值得的。</strong></p>
+<p>所以“全文索引太大”这个理由，在懒加载面前站不住脚。真正该问的是：<strong>我能接受多大？</strong></p>
+<h2 id="三、把截断从-120-改成-1200"><a href="#三、把截断从-120-改成-1200" class="headerlink" title="三、把截断从 120 改成 1200"></a>三、把截断从 120 改成 1200</h2><p>我做了个实验：把 120 这个数字往上调，测每一档的体积、覆盖率和实际命中率。</p>
+<p><img src="/Blog/images/search/02-truncation-tradeoff.svg" alt="不同截断长度下的索引体积、覆盖率与探测词命中数：120 字时 11.8K 只命中 1 个词，1200 字时 84.3K 命中 4 个，全文 324K 命中 6 个"></p>
+<p><em>图 2：同一批 27 篇文章、同一组 7 个探测词，只改一个参数。</em></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>截断</th>
+<th>索引体积</th>
+<th>覆盖率</th>
+<th>探测词命中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>120（现状）</td>
+<td>11.8 KB</td>
+<td>2.5%</td>
+<td>1 &#x2F; 7</td>
+</tr>
+<tr>
+<td>400</td>
+<td>31.5 KB</td>
+<td>8.4%</td>
+<td>2 &#x2F; 7</td>
+</tr>
+<tr>
+<td><strong>1200</strong></td>
+<td><strong>84.3 KB</strong></td>
+<td><strong>25.3%</strong></td>
+<td><strong>4 &#x2F; 7</strong></td>
+</tr>
+<tr>
+<td>3000</td>
+<td>194.6 KB</td>
+<td>62.0%</td>
+<td>5 &#x2F; 7</td>
+</tr>
+<tr>
+<td>全文</td>
+<td>324.1 KB</td>
+<td>100%</td>
+<td>6 &#x2F; 7</td>
+</tr>
+</tbody></table></div>
+<p>（探测词是：分区表 &#x2F; 固态硬盘 &#x2F; 事件 ID 41 &#x2F; BitLocker &#x2F; SMART &#x2F; 还原点 &#x2F; 走线。）</p>
+<p>这张表最有价值的地方不是“越多越好”，而是<strong>收益递减的拐点很清楚</strong>：</p>
+<ul>
+<li>120 → 1200：体积涨 7 倍，命中从 1 个变 4 个</li>
+<li>1200 → 3000：体积涨 2.3 倍，命中只多 1 个</li>
+<li>3000 → 全文：体积再涨 1.7 倍，命中只多 1 个</li>
+</ul>
+<p><strong>1200 是拐点。</strong> 到这个长度，文章的开头已经把“这篇讲什么、涉及哪些术语”交代完了；再往后加，主要是例证和细节，对“找文章”这件事的边际收益很低。</p>
+<div class="note note--warn"><span class="note-title">⚠️ 只改数字没用</span>这里有个陷阱：那行代码是 <code>strip(p.excerpt).substring(0, 120) || plain.substring(0, 120)</code>。<strong>只要 front-matter 里写了 excerpt，就永远用 excerpt，碰不到正文。</strong>本站 27 篇全都有 excerpt，平均 158 字——所以把 120 改成 1200，索引体积<strong>几乎不会变</strong>，只是不再截断 excerpt 而已。<br /><br />要真的搜到正文，得把拼接顺序改成「excerpt + 正文」再截断，也就是同时改<strong>取谁</strong>和<strong>取多少</strong>。我上面那张表是按「excerpt + 正文」拼接算的。</div>
+
+<h2 id="四、三条路，复杂度放在哪"><a href="#四、三条路，复杂度放在哪" class="headerlink" title="四、三条路，复杂度放在哪"></a>四、三条路，复杂度放在哪</h2><p><img src="/Blog/images/search/03-three-roads.svg" alt="静态站搜索的三条路：纯前端 JSON 索引、构建期倒排索引、第三方搜索服务"></p>
+<p><em>图 3：三条路都能走通，区别只在于你把复杂度扛在客户端、构建流程，还是别人的服务器上。</em></p>
+<p><strong>① 纯前端 JSON（本站用的）。</strong> 构建时把内容导出成 JSON，浏览器取回后在内存里逐条 <code>indexOf</code>。优点是零依赖、零成本、构建不变慢；缺点是能搜多少取决于你导出多少，而且每次查询要遍历全部条目——27 篇时是毫秒级，2700 篇时会开始卡。</p>
+<p><strong>② 构建期倒排索引。</strong> 用 <code>lunr</code> 或 <code>FlexSearch</code> 在 Node 侧把词切成 token、建好倒排表，前端只查表。查询快得多，但索引文件<strong>通常比原文还大</strong>（倒排表存的是每个词出现的位置），而且中文需要额外的分词器。</p>
+<p><strong>③ 第三方服务。</strong> Algolia 这类，索引放服务端，页面只挂一个查询框。下载量几乎为零，还自带纠错、同义词、高亮。代价是一段外链脚本、一个账号、一份隐私说明，以及免费额度的天花板。</p>
+<p>对 27 篇、12.7 万字的站来说，①的体积完全可控。<strong>换路的时机不是“文章变多”，而是“你开始需要搜正文”。</strong></p>
+<h2 id="五、中文分词：静态站上永远是个妥协"><a href="#五、中文分词：静态站上永远是个妥协" class="headerlink" title="五、中文分词：静态站上永远是个妥协"></a>五、中文分词：静态站上永远是个妥协</h2><p>英文搜索好做，因为单词之间有空格，切词几乎是免费的。中文没有这个便利。</p>
+<p><strong>「数据恢复」</strong>这四个字，用户可能搜「数据」「恢复」「数据恢复」，也可能搜「恢复数据」。前三种靠子串匹配都能命中，第四种不行——而人脑觉得它们是一回事。</p>
+<p>这就是本站现在的状态：<strong>不分词，纯子串</strong>。它能工作，但会把“同义不同序”的查询全部漏掉。</p>
+<p>两条常见的补救路：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>做法</th>
+<th>怎么切</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>词典分词（jieba 等）</td>
+<td>按词典切出“数据 &#x2F; 恢复”</td>
+<td>要带词典文件；新词、专有名词切不准；构建变慢</td>
+</tr>
+<tr>
+<td>n-gram（二元切分）</td>
+<td>每相邻两字切一个 token</td>
+<td>不用词典；但索引膨胀明显——“中华人民共和国”7 个字要生成 6 个二元组</td>
+</tr>
+</tbody></table></div>
+<p>词典分词的问题具体在哪：<strong>技术博客里全是词典外的词</strong>。“BitLocker”“0x0000007B”“CMOS”“PE 系统”——分词器很可能把它们切成毫无意义的碎片。而 n-gram 不做语义判断，只保证“任意两字连写都能命中”，代价是索引里塞满了“的的”“是是”这类噪声。</p>
+<div class="note note--info"><span class="note-title">📌 一条现实判断</span>对个人博客，<strong>最划算的往往不是分词，而是把索引从 120 字扩到 1200 字</strong>。分词是“让查询更聪明”，扩容是“让索引装更多东西”——后者实现成本几乎为零，收益却很直接。先做便宜的。</div>
+
+<h2 id="六、这篇写完，我没改代码"><a href="#六、这篇写完，我没改代码" class="headerlink" title="六、这篇写完，我没改代码"></a>六、这篇写完，我没改代码</h2><p>如实交代：<strong>上面那张表的结论很清楚，但我这一轮没有动 <code>search.js</code>。</strong></p>
+<p>原因不是懒。是因为把截断改成 1200 之后：</p>
+<ul>
+<li>全部 27 篇文章的可搜性都会变（这是好事）</li>
+<li>但索引体积会从 11.8 KB 变成 84.3 KB，是一个<strong>面向读者的决定</strong>，不是纯技术细节</li>
+<li>而且改完需要重跑一遍那 12 组查询做回归，确认没有引入新的误命中</li>
+</ul>
+<p>这属于“值得单独做一轮”的改动，混在写文章里做，容易既没写好也没测好。</p>
+<p>所以这一篇的产出是：<strong>一个可验证的判断 + 一张可复现的表</strong>，而不是一个已经改掉的参数。</p>
+<h2 id="七、检查清单：怎么验证你的搜索是真的能搜"><a href="#七、检查清单：怎么验证你的搜索是真的能搜" class="headerlink" title="七、检查清单：怎么验证你的搜索是真的能搜"></a>七、检查清单：怎么验证你的搜索是真的能搜</h2><p>别只试“首页标题能不能搜到”。那只能证明索引文件加载成功了。</p>
+<p>用一组<strong>正文里的术语</strong>去试，才是真的验证：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>怎么试</th>
+<th>合格标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>索引是否加载</td>
+<td>打开搜索框，看 Network 里有没有 <code>search.json</code></td>
+<td>200，且只在首次加载</td>
+</tr>
+<tr>
+<td>摘要能搜到</td>
+<td>输文章标题里的词</td>
+<td>命中</td>
+</tr>
+<tr>
+<td><strong>正文能搜到</strong></td>
+<td>输一个<strong>只在正文出现</strong>的术语</td>
+<td>命中（不命中就是本文说的问题）</td>
+</tr>
+<tr>
+<td>多词查询</td>
+<td>输两个词加空格</td>
+<td>看是否支持，多数方案不支持</td>
+</tr>
+<tr>
+<td>字序变化</td>
+<td>「数据恢复」vs「恢复数据」</td>
+<td>至少一种要中，两种都中就更好</td>
+</tr>
+<tr>
+<td>英文大小写</td>
+<td><code>MBR</code> 与 <code>mbr</code></td>
+<td>都应命中（转小写后匹配）</td>
+</tr>
+<tr>
+<td>噪声查询</td>
+<td>输一个高频单字（如「的」）</td>
+<td>不应返回全部结果</td>
+</tr>
+<tr>
+<td>索引体积</td>
+<td>看 <code>search.json</code> 大小</td>
+<td>懒加载的话，100 KB 以内都算健康</td>
+</tr>
+</tbody></table></div>
+<p>把这 8 条跑一遍，你对“我的站能不能被搜到”就有了准确答案，而不是“我装了搜索插件，应该能吧”。</p>
+<p>下一篇进《<strong>评论系统</strong>》：为什么选 Giscus、<code>mapping</code> 选错会让评论全部失联、以及第三方评论的隐私边界到底在哪。</p>
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/image-workflow/">图片工作流</a>》——<strong>上一篇</strong>；“懒加载只在需要时才付体积”这个思路，那里用在图片上，这里用在索引上</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/09/deploy-hexo-github-pages/">Hexo + GitHub Pages 完整部署指南</a>》——<strong>第 2 篇</strong>；搜索索引也是构建产物，跟着那套流程一起发出去</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/markdown-typesetting/">Markdown 与排版规范</a>》——<strong>第 6 篇</strong>；<code>excerpt</code> 字段的写法直接决定了搜索能搜到什么</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/why-self-host-blog/">为什么 2026 年还要自己搭一个博客</a>》——<strong>第 1 篇</strong>；“不依赖第三方”这条原则，是本站选 ① 而不是 ③ 的理由</li>
+</ul>
+
+            </article>
+
+            <div class="share-row" id="shareRow">
+                <span class="share-label">分享这篇文章：</span>
+            </div>
+
+            <nav class="post-nav" id="postNav" aria-label="上下篇导航">
+                <span></span>
+                
+                    <a class="post-nav-item post-nav-item--next" href="/Blog/2026/11/image-workflow/">
+                        <span class="k">下一篇 →</span><span class="t">图片工作流：49 张配图，一共 189 KB</span>
+                    </a>
+                
+            </nav>
+
+            <!-- ---- 评论（Giscus：数据存于 GitHub Discussions） ---- -->
+            
+            
+            
+            <section class="card comments" aria-labelledby="commentTitle">
+                <h2 class="card-title" id="commentTitle" style="text-align:left">
+                    💬 读者留言
+                </h2>
+                <p style="margin:0 0 18px;font-size:.76rem;color:var(--ink-3)">
+                    评论由 GitHub Discussions 托管，需登录 GitHub 后参与（评论区的 +1 即点赞）。
+                </p>
+                <script src="https://giscus.app/client.js"
+                        data-repo="molunanli/Blog"
+                        data-repo-id="R_kgDOUMGUlQ"
+                        data-category="Announcements"
+                        data-category-id="DIC_kwDOUMGUlc4DEuis"
+                        data-mapping="pathname"
+                        data-strict="0"
+                        data-reactions-enabled="1"
+                        data-emit-metadata="0"
+                        data-input-position="bottom"
+                        data-theme="light"
+                        data-lang="zh-CN"
+                        data-loading="lazy"
+                        crossorigin="anonymous"
+                        async>
+                </script>
+            </section>
+            
+            
+        </div>
+
+        <!-- ============ 侧边栏 ============ -->
+        <aside class="sidebar toc-sticky" aria-label="文章侧边信息">
+
+            
+            <button class="toc-toggle-mobile" id="tocToggle" type="button" aria-expanded="false" aria-controls="tocPanel">
+                📑 目录导航 <span class="arrow" aria-hidden="true">▼</span>
+            </button>
+
+            <nav class="card toc-card toc-panel" id="tocPanel" aria-label="文章目录">
+                <h2 class="card-title">📑 目录</h2>
+                <div class="toc-list" id="tocList">
+                    
+                        <a class="toc-link toc-link--h2" href="#一、先看它到底能搜什么" title="一、先看它到底能搜什么" data-toc-text="一、先看它到底能搜什么">一、先看它到底能搜什么</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#12-组查询的真实结果" title="12 组查询的真实结果" data-toc-text="12 组查询的真实结果">12 组查询的真实结果</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#二、为什么只有-120-字" title="二、为什么只有 120 字" data-toc-text="二、为什么只有 120 字">二、为什么只有 120 字</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#关键是「什么时候下载」" title="关键是「什么时候下载」" data-toc-text="关键是「什么时候下载」">关键是「什么时候下载」</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#三、把截断从-120-改成-1200" title="三、把截断从 120 改成 1200" data-toc-text="三、把截断从 120 改成 1200">三、把截断从 120 改成 1200</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#四、三条路，复杂度放在哪" title="四、三条路，复杂度放在哪" data-toc-text="四、三条路，复杂度放在哪">四、三条路，复杂度放在哪</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#五、中文分词：静态站上永远是个妥协" title="五、中文分词：静态站上永远是个妥协" data-toc-text="五、中文分词：静态站上永远是个妥协">五、中文分词：静态站上永远是个妥协</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#六、这篇写完，我没改代码" title="六、这篇写完，我没改代码" data-toc-text="六、这篇写完，我没改代码">六、这篇写完，我没改代码</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#七、检查清单：怎么验证你的搜索是真的能搜" title="七、检查清单：怎么验证你的搜索是真的能搜" data-toc-text="七、检查清单：怎么验证你的搜索是真的能搜">七、检查清单：怎么验证你的搜索是真的能搜</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#相关阅读" title="相关阅读" data-toc-text="相关阅读">相关阅读</a>
+                    
+                </div>
+            </nav>
+            
+
+            
+            <section class="card" aria-labelledby="relTitle">
+                <h2 class="card-title" id="relTitle">📎 相关文章</h2>
+                <ul class="related-list" id="relatedList">
+                    
+                        <li><a href="/Blog/2026/11/image-workflow/">图片工作流：49 张配图，一共 189 KB</a></li>
+                    
+                        <li><a href="/Blog/2026/11/markdown-typesetting/">Markdown 与排版规范：一份能搬到任何地方的稿子</a></li>
+                    
+                        <li><a href="/Blog/2026/11/one-click-deploy/">本地一键部署脚本：push 即上线</a></li>
+                    
+                        <li><a href="/Blog/2026/11/no-domain-yet/">先不买域名，但把后路留好</a></li>
+                    
+                </ul>
+            </section>
+            
+
+            <section class="card" aria-labelledby="authorTitle">
+                <h2 class="card-title" id="authorTitle">✍️ 关于作者</h2>
+                <div class="profile-avatar" style="width:76px;height:76px;font-size:2.3rem" aria-hidden="true">🐱</div>
+                <p class="profile-name" style="text-align:center">博主</p>
+                <p class="profile-role" style="text-align:center">BLOGGER</p>
+                <p class="profile-bio" style="text-align:center;font-size:.82rem">这里是作者简介。
+用一两句话介绍你自己，或者这个博客打算写些什么。
+</p>
+                <p style="text-align:center;margin-top:12px">
+                    <a class="link-more" href="/Blog/about">▶ 了解更多</a>
+                </p>
+            </section>
+
+        </aside>
+    </div>
+</div>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="shell">
+        <div class="footer-grid">
+            <div>
+                <span class="footer-h">关于本站</span>
+                <p style="font-size:.88rem;color:var(--ink-2);line-height:1.8">
+                    这里是页脚简介。用一两句话说明这个博客的内容方向，
+让读者一眼知道这里在写什么。
+
+                </p>
+                <p style="margin-top:12px">
+                    <span class="footer-seal" aria-hidden="true">我的<br>博客</span>
+                </p>
+            </div>
+            <div>
+                <span class="footer-h">快速导航</span>
+                <nav class="footer-list" aria-label="页脚导航">
+                    
+                        
+                        <a href="/Blog/">首页</a>
+                    
+                        
+                        <a href="/Blog/archives">归档</a>
+                    
+                        
+                        <a href="/Blog/tags">标签</a>
+                    
+                        
+                        <a href="/Blog/categories">分类</a>
+                    
+                        
+                        <a href="/Blog/about">关于</a>
+                    
+                </nav>
+            </div>
+            <div>
+                <span class="footer-h">热门分类</span>
+                <nav class="footer-list" aria-label="分类导航">
+                    
+                        <a href="/Blog/categories/%E7%94%B5%E8%84%91%E7%BB%B4%E4%BF%AE/">电脑维修</a>
+                    
+                        <a href="/Blog/categories/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">使用指南</a>
+                    
+                </nav>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <span>&copy; 2026 我的博客 — 保持热爱，持续记录。</span>
+            <span>Made with Hexo</span>
+        </div>
+    </div>
+</footer>
+
+<div class="fabs">
+    <button class="fab fab--top" id="topBtn" type="button" data-tip="回到顶部" title="回到顶部" aria-label="回到顶部" aria-hidden="true">⬆</button>
+    <button class="fab" id="fabSearch" type="button" data-tip="搜索文章" title="搜索文章" aria-label="搜索文章">🔍</button>
+</div>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="站内搜索" aria-hidden="true">
+    <div class="search-panel">
+        <div class="search-field">
+            <span aria-hidden="true" style="font-size:1.1rem">🔍</span>
+            <input class="search-input" id="searchInput" type="search" placeholder="搜索文章标题、标签或关键词…" aria-label="搜索关键词" autocomplete="off">
+            <button class="icon-btn" id="searchClose" type="button" aria-label="关闭搜索">✕</button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-hint">
+            <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+            <span><kbd>Enter</kbd> 打开</span>
+            <span><kbd>Esc</kbd> 关闭</span>
+            <span><kbd>Ctrl</kbd>+<kbd>K</kbd> 随时唤起</span>
+        </div>
+    </div>
+</div>
+
+
+<script src="/Blog/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 452" role="img" aria-label="不同的正文截断长度下，索引体积、覆盖率与探测词命中数的对照：120 字时体积 11.8K 只命中 1 个词，1200 字时 84.3K 命中 4 个，全文 324K 命中 6 个">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .hd { font-size: 10.5px; font-weight: 700; fill: #4c463e; }
+    .cap { font-size: 12px; font-weight: 700; }
+    .sz { font-size: 11px; fill: #4c463e; }
+    .cv { font-size: 11px; font-weight: 700; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .ln { stroke: #e5dcc9; stroke-width: 1; }
+    .b1 { fill: #4f7f47; }
+    .b2 { fill: #c9962a; }
+    .b3 { fill: #b02f2f; }
+    .dot { fill: #4f7f47; }
+    .vd { fill: #e5dcc9; }
+    .hl { fill: #eef3ea; stroke: #4f7f47; stroke-width: 1.5; }
+  </style>
+
+  <rect class="bg" width="680" height="452"/>
+
+  <text class="t th" x="30" y="36">只改一个截断参数，能搜到的词从 1 个变 4 个</text>
+  <text class="t ts" x="30" y="58">同一批 27 篇文章、7 个探测词（分区表 / 固态硬盘 / 事件 ID 41 / BitLocker / SMART / 还原点 / 走线）</text>
+
+  <text class="t hd" x="30" y="88">截断</text>
+  <text class="t hd" x="110" y="88">索引体积</text>
+  <text class="t hd" x="400" y="88">覆盖率</text>
+  <text class="t hd" x="480" y="88">7 个探测词命中</text>
+  <line class="ln" x1="30" y1="96" x2="646" y2="96"/>
+
+  <!-- 120（现状） -->
+  <text class="t cap" x="30" y="124" style="fill:#8a8175">120（现状）</text>
+  <rect class="b1" x="110" y="112" width="8" height="16" rx="2"/>
+  <text class="t sz" x="126" y="124">11.8 K</text>
+  <text class="t cv" x="400" y="124" style="fill:#8a8175">2.5%</text>
+  <circle class="dot" cx="486" cy="118" r="5"/>
+  <circle class="vd" cx="508" cy="118" r="5"/>
+  <circle class="vd" cx="530" cy="118" r="5"/>
+  <circle class="vd" cx="552" cy="118" r="5"/>
+  <circle class="vd" cx="574" cy="118" r="5"/>
+  <circle class="vd" cx="596" cy="118" r="5"/>
+  <circle class="vd" cx="618" cy="118" r="5"/>
+
+  <!-- 400 -->
+  <text class="t cap" x="30" y="176">400</text>
+  <rect class="b1" x="110" y="164" width="21" height="16" rx="2"/>
+  <text class="t sz" x="139" y="176">31.5 K</text>
+  <text class="t cv" x="400" y="176">8.4%</text>
+  <circle class="dot" cx="486" cy="170" r="5"/>
+  <circle class="dot" cx="508" cy="170" r="5"/>
+  <circle class="vd" cx="530" cy="170" r="5"/>
+  <circle class="vd" cx="552" cy="170" r="5"/>
+  <circle class="vd" cx="574" cy="170" r="5"/>
+  <circle class="vd" cx="596" cy="170" r="5"/>
+  <circle class="vd" cx="618" cy="170" r="5"/>
+
+  <!-- 1200（推荐） -->
+  <rect class="hl" x="24" y="196" width="628" height="48" rx="6"/>
+  <text class="t cap" x="30" y="228" style="fill:#3f6b38">1200 ← 推荐</text>
+  <rect class="b2" x="110" y="216" width="55" height="16" rx="2"/>
+  <text class="t sz" x="173" y="228">84.3 K</text>
+  <text class="t cv" x="400" y="228" style="fill:#3f6b38">25.3%</text>
+  <circle class="dot" cx="486" cy="222" r="5"/>
+  <circle class="dot" cx="508" cy="222" r="5"/>
+  <circle class="dot" cx="530" cy="222" r="5"/>
+  <circle class="dot" cx="552" cy="222" r="5"/>
+  <circle class="vd" cx="574" cy="222" r="5"/>
+  <circle class="vd" cx="596" cy="222" r="5"/>
+  <circle class="vd" cx="618" cy="222" r="5"/>
+
+  <!-- 3000 -->
+  <text class="t cap" x="30" y="280">3000</text>
+  <rect class="b2" x="110" y="268" width="128" height="16" rx="2"/>
+  <text class="t sz" x="246" y="280">194.6 K</text>
+  <text class="t cv" x="400" y="280">62.0%</text>
+  <circle class="dot" cx="486" cy="274" r="5"/>
+  <circle class="dot" cx="508" cy="274" r="5"/>
+  <circle class="dot" cx="530" cy="274" r="5"/>
+  <circle class="dot" cx="552" cy="274" r="5"/>
+  <circle class="dot" cx="574" cy="274" r="5"/>
+  <circle class="vd" cx="596" cy="274" r="5"/>
+  <circle class="vd" cx="618" cy="274" r="5"/>
+
+  <!-- 全文 -->
+  <text class="t cap" x="30" y="332">全文</text>
+  <rect class="b3" x="110" y="320" width="200" height="16" rx="2"/>
+  <text class="t sz" x="318" y="332">324.1 K</text>
+  <text class="t cv" x="400" y="332">100%</text>
+  <circle class="dot" cx="486" cy="326" r="5"/>
+  <circle class="dot" cx="508" cy="326" r="5"/>
+  <circle class="dot" cx="530" cy="326" r="5"/>
+  <circle class="dot" cx="552" cy="326" r="5"/>
+  <circle class="dot" cx="574" cy="326" r="5"/>
+  <circle class="dot" cx="596" cy="326" r="5"/>
+  <circle class="vd" cx="618" cy="326" r="5"/>
+
+  <text class="t ft" x="30" y="376">覆盖率的分子是“进了索引的字”，分母是正文总字数 127,849。全文那行的 100% 含重复计算，只为示意。</text>
+  <text class="t ft" x="30" y="400">1200 这一档是我认为的拐点：再往下加，体积翻倍而命中几乎不再增长。</text>
+  <text class="t ft" x="30" y="424">关键是索引只在用户第一次点开搜索框时才下载，不占首屏——所以 84 K 可以接受。</text>
+</svg>

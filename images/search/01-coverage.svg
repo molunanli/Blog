@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-label="索引覆盖率示意：一篇 4763 字的文章只有开头 120 字进索引，搜索框搜不到剩下 97.5% 的正文">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .idx { fill: #4f7f47; }
+    .off { fill: #ddd3bf; }
+    .bd { stroke: #c9bda3; stroke-width: 1; fill: none; }
+    .lead { stroke: #8a8175; stroke-width: 1.2; fill: none; }
+    .lb { font-size: 11px; font-weight: 700; }
+    .lbw { font-size: 11.5px; font-weight: 700; fill: #fffdf6; }
+    .q { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; fill: #2f5d8a; }
+    .hit { font-size: 11.5px; font-weight: 700; fill: #3f6b38; }
+    .miss { font-size: 11.5px; font-weight: 700; fill: #b02f2f; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .ln { stroke: #e5dcc9; stroke-width: 1; }
+  </style>
+
+  <rect class="bg" width="680" height="420"/>
+
+  <text class="t th" x="30" y="36">搜索框搜不到 97.5% 的正文</text>
+  <text class="t ts" x="30" y="58">一篇 4,763 字的文章，能被搜到的只有开头那 120 字</text>
+
+  <!-- 正文长条：按真实比例，120 / 4763 -->
+  <text class="t lb" x="30" y="96" style="fill:#3f6b38">120 字进索引</text>
+  <path class="lead" d="M33 104 v14"/>
+  <rect class="idx" x="30" y="118" width="15.5" height="44"/>
+  <rect class="off" x="45.5" y="118" width="600.5" height="44"/>
+  <rect class="bd" x="30" y="118" width="616" height="44"/>
+  <text class="t lbw" x="345" y="146" text-anchor="middle">其余 4,643 字：索引里没有，搜索永远够不着</text>
+
+  <text class="t" x="30" y="180" style="font-size:10.5px;fill:#8a8175">↑ 图为等比：绿色那块就是 120 字所占的宽度</text>
+
+  <line class="ln" x1="30" y1="196" x2="646" y2="196"/>
+
+  <!-- 同一个人，四个查询 -->
+  <text class="t lb" x="30" y="222" style="fill:#4c463e">于是同一个站，四个查询出现两种命运：</text>
+
+  <text class="t q" x="44" y="250">恢复</text>
+  <text class="t hit" x="200" y="250">2 条</text>
+  <text class="t" x="260" y="250" style="font-size:10.5px;fill:#6b6459">在摘要里，搜得到</text>
+
+  <text class="t q" x="44" y="278">分区表</text>
+  <text class="t miss" x="200" y="278">0 条</text>
+  <text class="t" x="260" y="278" style="font-size:10.5px;fill:#6b6459">只在正文，搜不到</text>
+
+  <text class="t q" x="44" y="306">固态硬盘</text>
+  <text class="t miss" x="200" y="306">0 条</text>
+  <text class="t" x="260" y="306" style="font-size:10.5px;fill:#6b6459">只在正文，搜不到</text>
+
+  <text class="t q" x="44" y="334">MBR</text>
+  <text class="t miss" x="200" y="334">0 条</text>
+  <text class="t" x="260" y="334" style="font-size:10.5px;fill:#6b6459">只在正文，搜不到</text>
+
+  <text class="t ft" x="30" y="372">不是搜索引擎坏了，是它手里只有 120 字——剩下那部分从来没进过索引。</text>
+  <text class="t ft" x="30" y="394">这是“摘要索引”的必然结果，也是最容易被自己忽略的一件事。</text>
+</svg>
