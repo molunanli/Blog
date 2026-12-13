@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>图片工作流：49 张配图，一共 189 KB · 我的博客</title>
+<meta name="description" content="这个站 49 张配图加起来 189 KB，平均一张 3.9 KB——而一张没压过的手机截图通常 2~4 MB。差距不是我压得好，是这 49 张里一张位图都没有。这篇讲清三件事：为什么全用手写 SVG、真要放截图时怎么压（两组实测数字，其中一个结论反直觉——界面截图用 JPEG 反而更大）、以及上传前">
+<meta name="theme-color" content="#f7f1e3">
+
+<!-- 防主题闪烁：在任何渲染前确定主题 -->
+<script>
+(function () {
+    var k = 'manga-blog-theme';
+    var saved = null;
+    try { saved = localStorage.getItem(k); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Blog/css/style.css">
+<link rel="alternate" href="/Blog/atom.xml" title="我的博客" type="application/atom+xml">
+<script>window.SEARCH_JSON_URL = '/Blog/search.json';</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body data-root="/Blog/">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+    <div class="shell">
+        <nav class="navbar" aria-label="主导航">
+            <a class="brand" href="/Blog/" aria-label="我的博客 首页">
+                <span class="brand-seal" aria-hidden="true">博客</span>
+                我的博客
+            </a>
+
+            <ul class="nav-links">
+                
+                    
+                    <li><a href="/Blog/" data-nav="/">首页</a></li>
+                
+                    
+                    <li><a href="/Blog/archives" data-nav="/archives">归档</a></li>
+                
+                    
+                    <li><a href="/Blog/tags" data-nav="/tags">标签</a></li>
+                
+                    
+                    <li><a href="/Blog/categories" data-nav="/categories">分类</a></li>
+                
+                    
+                    <li><a href="/Blog/about" data-nav="/about">关于</a></li>
+                
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchBtn" type="button" aria-label="搜索文章" title="搜索（Ctrl / ⌘ + K）">🔍</button>
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="切换至暗色模式" aria-pressed="false" title="切换至暗色模式">🌙</button>
+                <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">☰</button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<nav class="drawer" id="drawer" aria-label="移动端导航" aria-hidden="true">
+    <div class="drawer-head">
+        <span class="drawer-title">📖 目录导航</span>
+        <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭菜单">✕</button>
+    </div>
+    
+        
+        <a href="/Blog/" data-nav="/">首页</a>
+    
+        
+        <a href="/Blog/archives" data-nav="/archives">归档</a>
+    
+        
+        <a href="/Blog/tags" data-nav="/tags">标签</a>
+    
+        
+        <a href="/Blog/categories" data-nav="/categories">分类</a>
+    
+        
+        <a href="/Blog/about" data-nav="/about">关于</a>
+    
+    <p class="drawer-note">我的博客 — 日式漫画风 · Hexo 主题</p>
+</nav>
+
+
+
+<main class="site-main" id="articleRoot"
+      data-post-id="image-workflow"
+      data-post-title="图片工作流：49 张配图，一共 189 KB"
+      data-post-likes="0">
+
+    
+
+<script>
+    /* 供 app.js 的目录滚动高亮使用（headings 由模板计算） */
+    var headings = [{"level":"2","id":"一、先问图的本质，再问格式","text":"一、先问图的本质，再问格式"},{"level":"2","id":"二、手写-SVG：为什么值得多花这个时间","text":"二、手写 SVG：为什么值得多花这个时间"},{"level":"2","id":"三、位图的压缩实测：三个反直觉的结论","text":"三、位图的压缩实测：三个反直觉的结论"},{"level":"3","id":"第一类：界面型（锐利文字-大块纯色）","text":"第一类：界面型（锐利文字 + 大块纯色）"},{"level":"3","id":"第二类：照片型（连续色调-细噪声）","text":"第二类：照片型（连续色调 + 细噪声）"},{"level":"3","id":"第三个反直觉：PNG-缩放后可能变大","text":"第三个反直觉：PNG 缩放后可能变大"},{"level":"3","id":"本站的选型规则（一句话版）","text":"本站的选型规则（一句话版）"},{"level":"2","id":"四、一张图从屏幕到页面：五个动作","text":"四、一张图从屏幕到页面：五个动作"},{"level":"3","id":"①-截：只截你要说的那一块","text":"① 截：只截你要说的那一块"},{"level":"3","id":"②-裁：去掉不产生信息的边缘","text":"② 裁：去掉不产生信息的边缘"},{"level":"3","id":"③-缩：到「显示宽度-×-2」就停","text":"③ 缩：到「显示宽度 × 2」就停"},{"level":"3","id":"④-压：选对格式比调参数有用十倍","text":"④ 压：选对格式比调参数有用十倍"},{"level":"3","id":"⑤-命名-图注：三个月后还认得","text":"⑤ 命名 + 图注：三个月后还认得"},{"level":"2","id":"五、懒加载：本站没做，短期也不该做","text":"五、懒加载：本站没做，短期也不该做"},{"level":"2","id":"六、发布前检查清单","text":"六、发布前检查清单"},{"level":"2","id":"七、两个还不满意的地方","text":"七、两个还不满意的地方"},{"level":"2","id":"相关阅读","text":"相关阅读"}];
+</script>
+
+<div class="shell">
+    <nav class="crumbs" aria-label="面包屑导航">
+        <a href="/Blog/">首页</a><span class="sep" aria-hidden="true">›</span>
+        
+            <a href="/Blog/categories/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">使用指南</a><span class="sep" aria-hidden="true">›</span>
+        
+        <span id="crumbCurrent">图片工作流：49 张配图，一共 189 KB</span>
+    </nav>
+</div>
+
+<div class="shell">
+    <div class="grid grid--sidebar">
+
+        <!-- ============ 正文 ============ -->
+        <div class="stack">
+            <section class="article-head" id="articleHead">
+                
+                    <a class="chip chip--cat" href="/Blog/categories/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">使用指南</a>
+                
+                <h1 class="article-title">图片工作流：49 张配图，一共 189 KB</h1>
+                <div class="article-meta">
+                    <span>✍️ 博主</span>
+                    <span>📅 令和8年11月9日</span>
+                    <span>⏱ 阅读约 19 分钟</span>
+                    
+                    
+                </div>
+                <div class="tag-list" style="margin-top:14px">
+                    
+                        <a class="tag-chip" href="/Blog/tags/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2/">#独立博客</a>
+                    
+                        <a class="tag-chip" href="/Blog/tags/%E6%95%99%E7%A8%8B/">#教程</a>
+                    
+                        <a class="tag-chip" href="/Blog/tags/Hexo/">#Hexo</a>
+                    
+                </div>
+            </section>
+
+            <article class="card article-body" id="articleBody">
+                <div class="note note--tip"><span class="note-title">📚 独立博客实战 · 第 7 篇（内容线）</span>第 6 篇讲文字怎么排，这一篇讲图。图是博客里最容易失控的部分——没人会在意一张图 3 MB，直到手机用户打开页面等了三秒。这篇的每个数字都是实测的，包括一个反直觉的结论：<strong>界面截图用 JPEG 会比 PNG 更大</strong>。</div>
+
+<p>先给一个数字。</p>
+<p>这个站有 <strong>49 张配图</strong>，全部加起来 <strong>189 KB</strong>。平均一张 <strong>3.9 KB</strong>。</p>
+<p>作为对比，一张没压过的手机截图通常是 2~4 MB。<strong>一张截图，够我全站配图重十遍。</strong></p>
+<p>这不是因为我压缩技术好。是因为这 49 张里，<strong>一张位图都没有</strong>——全是手写的 SVG。</p>
+<h2 id="一、先问图的本质，再问格式"><a href="#一、先问图的本质，再问格式" class="headerlink" title="一、先问图的本质，再问格式"></a>一、先问图的本质，再问格式</h2><p>大多数人处理图片的顺序是反的：先截图，然后找压缩工具，然后调质量参数，然后发现还是很大。</p>
+<p>正确的顺序是先分类。图的本质决定了格式，格式决定了体积的下限。参数只是在这个下限上面微调。</p>
+<p><img src="/Blog/images/figure/01-format-decision.svg" alt="配图格式选型：线条文字色块画出来的用手写 SVG，屏幕内容用 WebP，连续色调用 WebP 或 JPEG"></p>
+<p><em>图 1：三种图，三种压法。选错方向，后面怎么调都是白费。</em></p>
+<p>三类图的实测差别有多大，下面这组数字说明问题。</p>
+<h2 id="二、手写-SVG：为什么值得多花这个时间"><a href="#二、手写-SVG：为什么值得多花这个时间" class="headerlink" title="二、手写 SVG：为什么值得多花这个时间"></a>二、手写 SVG：为什么值得多花这个时间</h2><p>先看站内 49 张图的真实体积分布：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文件数</td>
+<td>49</td>
+</tr>
+<tr>
+<td>内容总量</td>
+<td>189.5 KB</td>
+</tr>
+<tr>
+<td>最小 &#x2F; 中位 &#x2F; 最大</td>
+<td>2.8 K &#x2F; 3.9 K &#x2F; 5.3 K</td>
+</tr>
+<tr>
+<td>平均</td>
+<td>3.9 K</td>
+</tr>
+<tr>
+<td>每篇配图数</td>
+<td>0~3 张</td>
+</tr>
+</tbody></table></div>
+<p>一张 680×400 的示意图，源码 3.9 KB。同样尺寸、同样内容的位图，无论怎么压都做不到这个量级——因为它是<strong>用文字描述图形</strong>，而不是记录每一个像素。</p>
+<p>除了小，还有三个好处是我真正在意的：</p>
+<ul>
+<li><strong>能 diff</strong>。改了一个字，版本记录里只变那一行。位图改一个字，整个文件全变，代码审查时什么也看不出来</li>
+<li><strong>能改</strong>。第三张图要加一行说明，我改三行 SVG 就行。位图只能重画</li>
+<li><strong>不会糊</strong>。视网膜屏、缩放、打印，任何尺寸都是矢量级清晰</li>
+</ul>
+<p>代价也很实在：<strong>一张图 20~40 分钟。</strong> 49 张图就是二十多个小时，全是手工画出来的。</p>
+<div class="note note--warn"><span class="note-title">⚠️ 什么时候不该手写</span>手写 SVG 有个硬边界：<strong>它画不出真实界面。</strong>如果文章要说明“这个按钮在第三行第二个”，手绘的假界面会骗人——读者照着找会找不到。本站 15 篇维修文章讲的都是路径、决策、数据关系，没有一篇需要展示“界面长什么样”，所以 SVG 够用。<strong>真需要展示界面的那一刻，就必须截图</strong>，下面几节就是为那个时候准备的。</div>
+
+<h2 id="三、位图的压缩实测：三个反直觉的结论"><a href="#三、位图的压缩实测：三个反直觉的结论" class="headerlink" title="三、位图的压缩实测：三个反直觉的结论"></a>三、位图的压缩实测：三个反直觉的结论</h2><p>我用同一张 1440×900 的图，分别按两类内容做了样本，测了四种输出的体积。</p>
+<p>为什么要有两类样本：<strong>界面图和照片的压缩行为几乎是相反的</strong>，只测一类会得出错的规则。</p>
+<h3 id="第一类：界面型（锐利文字-大块纯色）"><a href="#第一类：界面型（锐利文字-大块纯色）" class="headerlink" title="第一类：界面型（锐利文字 + 大块纯色）"></a>第一类：界面型（锐利文字 + 大块纯色）</h3><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>格式</th>
+<th>体积</th>
+<th>相对 PNG</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PNG</td>
+<td>56.6 KB</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>WebP q80</td>
+<td>23.4 KB</td>
+<td><strong>41%</strong></td>
+</tr>
+<tr>
+<td>WebP q92</td>
+<td>29.8 KB</td>
+<td>53%</td>
+</tr>
+<tr>
+<td>JPEG q85</td>
+<td>61.0 KB</td>
+<td><strong>108%</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>结论一：界面截图用 JPEG 反而比 PNG 大 8%，而且字还是糊的。</strong></p>
+<p>第一眼很难信，但机制很清楚：JPEG 的离散余弦变换擅长处理平缓变化的色调，遇到锐利的文字边缘会产生振铃（ringing）——为了不让字发糊，编码器只能提高码率，于是体积反超无损的 PNG。</p>
+<h3 id="第二类：照片型（连续色调-细噪声）"><a href="#第二类：照片型（连续色调-细噪声）" class="headerlink" title="第二类：照片型（连续色调 + 细噪声）"></a>第二类：照片型（连续色调 + 细噪声）</h3><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>格式</th>
+<th>体积</th>
+<th>相对 PNG</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PNG</td>
+<td>1156.6 KB</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>WebP q80</td>
+<td>18.1 KB</td>
+<td><strong>2%</strong></td>
+</tr>
+<tr>
+<td>JPEG q85</td>
+<td>68.2 KB</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>JPEG q70</td>
+<td>31.0 KB</td>
+<td>3%</td>
+</tr>
+</tbody></table></div>
+<p><strong>结论二：照片用 PNG 是灾难级的选择。</strong> 1.1 MB，同图 WebP 只要 18 KB。</p>
+<p>原因同样简单：PNG 是无损压缩，它必须忠实记录每一个像素的噪声。而照片的噪声恰恰是最不可压缩的部分。</p>
+<p><img src="/Blog/images/figure/02-size-benchmark.svg" alt="同一张图在不同格式下的体积，以 PNG 为 100% 基准：界面截图用 WebP 只有 41%、JPEG 反而 108%；照片用 PNG 是 1157KB，WebP 只有 2%"></p>
+<p><em>图 2：以 PNG 为 100% 的基准。注意第一组里 JPEG 那根条越过了参考线。</em></p>
+<div class="note note--info"><span class="note-title">📌 数字的适用范围</span>这两个样本是合成的（<code>_build/img_bench.py</code> 生成的界面型、<code>_build/img_bench2.py</code> 生成的照片型），用来比较<strong>同一张图在不同格式下的相对体积</strong>，不代表你那张图一定是 18 KB。绝对值会随内容变化，但“谁比谁小、差多少倍”这个排序是稳的。</div>
+
+<h3 id="第三个反直觉：PNG-缩放后可能变大"><a href="#第三个反直觉：PNG-缩放后可能变大" class="headerlink" title="第三个反直觉：PNG 缩放后可能变大"></a>第三个反直觉：PNG 缩放后可能变大</h3><p>顺手测到的现象，值得单独说：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>尺寸</th>
+<th>PNG 体积</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1440 宽（原始）</td>
+<td>56.6 KB</td>
+</tr>
+<tr>
+<td>1360 宽（缩了一点）</td>
+<td><strong>108.3 KB</strong></td>
+</tr>
+<tr>
+<td>720 宽（缩一半）</td>
+<td>44.2 KB</td>
+</tr>
+</tbody></table></div>
+<p>从 1440 缩到 1360，体积<strong>翻了近一倍</strong>。</p>
+<p>原因是重采样：LANCZOS 在纯色块的交界处插入了大量原本不存在的中间色，PNG 的熵编码对这种新增的颜色数非常敏感。而 WebP 和 JPEG 用的是预测编码，同样的重采样对它们影响很小——同一张图 1360 宽时 WebP 只要 24.1 KB。</p>
+<p>所以“先缩再压”这个顺序对 PNG 不一定省，对 WebP 才省。</p>
+<h3 id="本站的选型规则（一句话版）"><a href="#本站的选型规则（一句话版）" class="headerlink" title="本站的选型规则（一句话版）"></a>本站的选型规则（一句话版）</h3><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>这张图是什么</th>
+<th>用什么</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线条、文字、色块画的示意图</td>
+<td>手写 SVG</td>
+<td>3.9 KB，还能改</td>
+</tr>
+<tr>
+<td>屏幕截图</td>
+<td>WebP q80</td>
+<td>PNG 的 41%，字还清楚</td>
+</tr>
+<tr>
+<td>照片、壁纸、扫描件</td>
+<td>WebP q80 或 JPEG q85</td>
+<td>PNG 不可用</td>
+</tr>
+</tbody></table></div>
+<h2 id="四、一张图从屏幕到页面：五个动作"><a href="#四、一张图从屏幕到页面：五个动作" class="headerlink" title="四、一张图从屏幕到页面：五个动作"></a>四、一张图从屏幕到页面：五个动作</h2><p><img src="/Blog/images/figure/03-five-steps.svg" alt="配图上传前的五个动作：截取、裁切、缩放到显示宽度两倍、选格式压缩、命名并写图注"></p>
+<p><em>图 3：前三个决定清不清楚，第四个决定贵不贵，第五个决定三个月后你还认不认得它。</em></p>
+<h3 id="①-截：只截你要说的那一块"><a href="#①-截：只截你要说的那一块" class="headerlink" title="① 截：只截你要说的那一块"></a>① 截：只截你要说的那一块</h3><p>整屏截图里，70% 是读者不需要的东西：浏览器工具栏、书签栏、桌面图标、任务栏。</p>
+<p>截的时候就框小一点。这不是为了省体积（裁切在后面），是为了<strong>让读者一眼看到重点</strong>——一张图里如果什么都在，就等于什么都没说。</p>
+<h3 id="②-裁：去掉不产生信息的边缘"><a href="#②-裁：去掉不产生信息的边缘" class="headerlink" title="② 裁：去掉不产生信息的边缘"></a>② 裁：去掉不产生信息的边缘</h3><p>截完再看一遍：窗口边框、滚动条、比内容宽出一截的空白、任务栏残留。这些像素不承载任何信息，只承载体积。</p>
+<h3 id="③-缩：到「显示宽度-×-2」就停"><a href="#③-缩：到「显示宽度-×-2」就停" class="headerlink" title="③ 缩：到「显示宽度 × 2」就停"></a>③ 缩：到「显示宽度 × 2」就停</h3><p>先把图片宽度定在合理的范围：本站正文内容区约 680 px，所以目标宽度是 <strong>1360 px</strong>（2 倍，供视网膜屏显示）。</p>
+<p>超过 2 倍没有意义——读者不会放大到 300% 去看你截图里的第 8 号小字，而文件会线性地变大一倍。</p>
+<div class="note note--tip"><span class="note-title">💡 关于「2 倍」</span>这是移动端和桌面端通用的折中：单倍图在视网膜屏上会发虚，3 倍图的体积收益远小于清晰度收益。截图这类<strong>文字为主的图</strong>其实 2 倍已经足够——因为文字的清晰度主要靠矢量或高对比度，不是靠像素密度。</div>
+
+<h3 id="④-压：选对格式比调参数有用十倍"><a href="#④-压：选对格式比调参数有用十倍" class="headerlink" title="④ 压：选对格式比调参数有用十倍"></a>④ 压：选对格式比调参数有用十倍</h3><p>按图 1 的规则选格式，然后只调一个参数：</p>
+<ul>
+<li><strong>截图 → WebP q80</strong>。再往下调（q70），文字边缘开始出现彩色毛刺</li>
+<li><strong>照片 → WebP q80 或 JPEG q85</strong>。这两个在实测里体积接近，选 WebP 是因为它更小</li>
+<li><strong>有透明背景 → WebP 或 PNG</strong>。JPEG 不支持透明，会填成白色</li>
+</ul>
+<h3 id="⑤-命名-图注：三个月后还认得"><a href="#⑤-命名-图注：三个月后还认得" class="headerlink" title="⑤ 命名 + 图注：三个月后还认得"></a>⑤ 命名 + 图注：三个月后还认得</h3><p>本站的命名规则是固定的：</p>
+<div class="code-block" data-lang="text" data-file=""><div class="code-bar"><span class="code-lang">text</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">source/images/&lt;栏目&gt;/&lt;序号&gt;-&lt;语义&gt;.svg</span><br></pre></td></tr></table></div></div></div>
+
+<p>比如 <code>images/figure/01-format-decision.svg</code>、<code>images/layout/02-indent-trap.svg</code>。栏目名对齐文章主题，序号只是排序、没有含义，语义名用英文短横线——<strong>不用中文文件名</strong>，避免 URL 编码在各种环境下出岔子。</p>
+<p>图注的写法也是固定的，全站 49 条都用同一个格式：</p>
+<div class="code-block" data-lang="markdown" data-file=""><div class="code-bar"><span class="code-lang">markdown</span><span class="code-file"></span><button type="button" class="code-btn js-copy">📋 复制</button><button type="button" class="code-btn js-fold">展开 ▼</button></div><div class="code-wrap"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="emphasis">*图 N：这张图想让人看到什么，一句话说完。*</span></span><br></pre></td></tr></table></div></div></div>
+
+<p><code>N</code> 换成实际序号。图注单独占一行、首尾用单个星号（斜体），不跟在图片同一行——跟在同一行会和图片挤在一起，而且容易被当成图片的 title。</p>
+<p>实测：49 条图注<strong>编号全部连续</strong>，没有跳号。但这靠手工维护——插入一张图，后面所有编号都要重排，见最后一节。</p>
+<p><code>alt</code> 文本则<strong>全部有内容</strong>（49&#x2F;49），不是空的 <code>![](xxx.svg)</code>。因为它同时是给读屏软件念的，也是图加载失败时唯一能看的东西。</p>
+<h2 id="五、懒加载：本站没做，短期也不该做"><a href="#五、懒加载：本站没做，短期也不该做" class="headerlink" title="五、懒加载：本站没做，短期也不该做"></a>五、懒加载：本站没做，短期也不该做</h2><p>很多教程把 <code>loading=&quot;lazy&quot;</code> 当成必选项。本站<strong>没有做</strong>，理由是很具体的算术：</p>
+<ul>
+<li>单篇文章最多 3 张图</li>
+<li>单张最大 5.3 KB，3 张加起来不到 12 KB</li>
+<li>12 KB 还不够一个请求的 TCP 握手开销</li>
+</ul>
+<p>在这种量级上开懒加载，收益接近零，代价却是实打实的：<strong>长文档里，懒加载的图片在滚动到视口之前高度是 0，锚点跳转和浏览器“恢复滚动位置”都会算错位置</strong>，用户会看到页面往上窜一下。</p>
+<div class="note note--info"><span class="note-title">📌 什么时候该开</span>满足任一条就该开：单页位图总量超过 <strong>500 KB</strong>、单页图片超过 <strong>5 张</strong>、或页面里有首屏之外的大图。到那时还要配合 <code>width</code>/<code>height</code> 属性（或 <code>aspect-ratio</code>），否则懒加载会把布局跳动放大成明显的抖动。</div>
+
+<p>顺带一个实测：GitHub Pages <strong>不对 SVG 做 gzip</strong>。<code>01-portability.svg</code> 本地 3546 字节，线上 <code>Content-Length</code> 也是 3546 字节——一个字节都没压。而本地 <code>gzip -9</code> 一下，它变成 1315 字节（<strong>37%</strong>）。</p>
+<p>全站 49 张 SVG 合计 189.5 KB，gzip 后是 73.1 KB。这 116 KB 现在没省下来，只因为托管方没开压缩。换到会开 gzip&#x2F;Brotli 的托管，这部分是白捡的——但那是第 3 篇留的口子，这里只记一笔。</p>
+<h2 id="六、发布前检查清单"><a href="#六、发布前检查清单" class="headerlink" title="六、发布前检查清单"></a>六、发布前检查清单</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>怎么查</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>图片路径对不对</td>
+<td>构建后看 <code>public/images/</code> 下有没有</td>
+<td>都在</td>
+</tr>
+<tr>
+<td>有没有孤儿图</td>
+<td>引用列表 vs 文件列表比对</td>
+<td>差集为空</td>
+</tr>
+<tr>
+<td>每张图都有图注</td>
+<td>搜 <code>*图 N：</code></td>
+<td>图数 &#x3D; 注数</td>
+</tr>
+<tr>
+<td><code>alt</code> 不能为空</td>
+<td>搜 <code>![](</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>图注编号连续</td>
+<td>逐篇看 1,2,3…</td>
+<td>无跳号</td>
+</tr>
+<tr>
+<td>位图是否超尺寸</td>
+<td>看文件大小</td>
+<td>单张 &lt; 100 KB</td>
+</tr>
+<tr>
+<td>手写链接带 root 前缀</td>
+<td>站内 href 逐个核验</td>
+<td>全部 200</td>
+</tr>
+</tbody></table></div>
+<h2 id="七、两个还不满意的地方"><a href="#七、两个还不满意的地方" class="headerlink" title="七、两个还不满意的地方"></a>七、两个还不满意的地方</h2><p><strong>第一，图注编号是手写的。</strong> 现在 49 条全部连续，但这是手工维护的结果，不是机制保证。哪天要在文章中间插一张图，后面所有编号都得手动 +1，而且<strong>没有任何东西会提醒我漏改</strong>。理想做法是构建期用 JS 自动编号，代价是多一层运行时依赖，暂时不值得——先靠清单兜住。</p>
+<p><strong>第二，CSS 缺 <code>height: auto</code>。</strong> 写这篇时顺手发现的：<code>img</code> 规则里只有 <code>max-width: 100%</code> 和 <code>display: block</code>。现在全站是 SVG，自带 <code>viewBox</code>，浏览器能算出比例，所以没有影响；<strong>一旦放入带 <code>width</code>&#x2F;<code>height</code> 属性的位图，就会被拉伸变形</strong>。已经补上了，一行的事。</p>
+<div class="note note--tip"><span class="note-title">💡 这两条的共性</span>都不是“现在出错”，是<strong>“现在的正确依赖某个前提，而那个前提快要变了”</strong>。全站是 SVG 所以不缺 height:auto；一旦引入截图就不成立。这类隐患不会报错，只会在你换做法的那一天突然出现。</div>
+
+<p>下一篇进《<strong>体验线</strong>》：《<strong>站内搜索</strong>》——静态站做搜索的三条路（纯前端索引 &#x2F; 第三方服务 &#x2F; 生成期建索引），中文分词要做的现实妥协，以及本站用 <code>hexo-generator-searchdb</code> 的实际体验。</p>
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/markdown-typesetting/">Markdown 与排版规范</a>》——<strong>上一篇</strong>；图注和 alt 的写法属于那里的排版规则，这篇只管图的体积</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/09/writing-publishing-manual/">mangaka 写作与发布手册</a>》——<strong>第 5 篇</strong>；<code>source/images/</code> 的目录约定最早写在那里</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/no-domain-yet/">先不买域名，但把后路留好</a>》——<strong>第 3 篇</strong>；gzip 那条口子就是那篇留下的托管话题</li>
+<li>《<a href="https://molunanli.github.io/Blog/2026/11/why-self-host-blog/">为什么 2026 年还要自己搭一个博客</a>》——<strong>第 1 篇</strong>；“页面要快”是那篇列的低维护条件之一</li>
+</ul>
+
+            </article>
+
+            <div class="share-row" id="shareRow">
+                <span class="share-label">分享这篇文章：</span>
+            </div>
+
+            <nav class="post-nav" id="postNav" aria-label="上下篇导航">
+                <span></span>
+                
+                    <a class="post-nav-item post-nav-item--next" href="/Blog/2026/11/markdown-typesetting/">
+                        <span class="k">下一篇 →</span><span class="t">Markdown 与排版规范：一份能搬到任何地方的稿子</span>
+                    </a>
+                
+            </nav>
+
+            <!-- ---- 评论（Giscus：数据存于 GitHub Discussions） ---- -->
+            
+            
+            
+            <section class="card comments" aria-labelledby="commentTitle">
+                <h2 class="card-title" id="commentTitle" style="text-align:left">
+                    💬 读者留言
+                </h2>
+                <p style="margin:0 0 18px;font-size:.76rem;color:var(--ink-3)">
+                    评论由 GitHub Discussions 托管，需登录 GitHub 后参与（评论区的 +1 即点赞）。
+                </p>
+                <script src="https://giscus.app/client.js"
+                        data-repo="molunanli/Blog"
+                        data-repo-id="R_kgDOUMGUlQ"
+                        data-category="Announcements"
+                        data-category-id="DIC_kwDOUMGUlc4DEuis"
+                        data-mapping="pathname"
+                        data-strict="0"
+                        data-reactions-enabled="1"
+                        data-emit-metadata="0"
+                        data-input-position="bottom"
+                        data-theme="light"
+                        data-lang="zh-CN"
+                        data-loading="lazy"
+                        crossorigin="anonymous"
+                        async>
+                </script>
+            </section>
+            
+            
+        </div>
+
+        <!-- ============ 侧边栏 ============ -->
+        <aside class="sidebar toc-sticky" aria-label="文章侧边信息">
+
+            
+            <button class="toc-toggle-mobile" id="tocToggle" type="button" aria-expanded="false" aria-controls="tocPanel">
+                📑 目录导航 <span class="arrow" aria-hidden="true">▼</span>
+            </button>
+
+            <nav class="card toc-card toc-panel" id="tocPanel" aria-label="文章目录">
+                <h2 class="card-title">📑 目录</h2>
+                <div class="toc-list" id="tocList">
+                    
+                        <a class="toc-link toc-link--h2" href="#一、先问图的本质，再问格式" title="一、先问图的本质，再问格式" data-toc-text="一、先问图的本质，再问格式">一、先问图的本质，再问格式</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#二、手写-SVG：为什么值得多花这个时间" title="二、手写 SVG：为什么值得多花这个时间" data-toc-text="二、手写 SVG：为什么值得多花这个时间">二、手写 SVG：为什么值得多花这个时间</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#三、位图的压缩实测：三个反直觉的结论" title="三、位图的压缩实测：三个反直觉的结论" data-toc-text="三、位图的压缩实测：三个反直觉的结论">三、位图的压缩实测：三个反直觉的结论</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#第一类：界面型（锐利文字-大块纯色）" title="第一类：界面型（锐利文字 + 大块纯色）" data-toc-text="第一类：界面型（锐利文字 + 大块纯色）">第一类：界面型（锐利文字 + 大块纯色）</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#第二类：照片型（连续色调-细噪声）" title="第二类：照片型（连续色调 + 细噪声）" data-toc-text="第二类：照片型（连续色调 + 细噪声）">第二类：照片型（连续色调 + 细噪声）</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#第三个反直觉：PNG-缩放后可能变大" title="第三个反直觉：PNG 缩放后可能变大" data-toc-text="第三个反直觉：PNG 缩放后可能变大">第三个反直觉：PNG 缩放后可能变大</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#本站的选型规则（一句话版）" title="本站的选型规则（一句话版）" data-toc-text="本站的选型规则（一句话版）">本站的选型规则（一句话版）</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#四、一张图从屏幕到页面：五个动作" title="四、一张图从屏幕到页面：五个动作" data-toc-text="四、一张图从屏幕到页面：五个动作">四、一张图从屏幕到页面：五个动作</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#①-截：只截你要说的那一块" title="① 截：只截你要说的那一块" data-toc-text="① 截：只截你要说的那一块">① 截：只截你要说的那一块</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#②-裁：去掉不产生信息的边缘" title="② 裁：去掉不产生信息的边缘" data-toc-text="② 裁：去掉不产生信息的边缘">② 裁：去掉不产生信息的边缘</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#③-缩：到「显示宽度-×-2」就停" title="③ 缩：到「显示宽度 × 2」就停" data-toc-text="③ 缩：到「显示宽度 × 2」就停">③ 缩：到「显示宽度 × 2」就停</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#④-压：选对格式比调参数有用十倍" title="④ 压：选对格式比调参数有用十倍" data-toc-text="④ 压：选对格式比调参数有用十倍">④ 压：选对格式比调参数有用十倍</a>
+                    
+                        <a class="toc-link toc-link--h3" href="#⑤-命名-图注：三个月后还认得" title="⑤ 命名 + 图注：三个月后还认得" data-toc-text="⑤ 命名 + 图注：三个月后还认得">⑤ 命名 + 图注：三个月后还认得</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#五、懒加载：本站没做，短期也不该做" title="五、懒加载：本站没做，短期也不该做" data-toc-text="五、懒加载：本站没做，短期也不该做">五、懒加载：本站没做，短期也不该做</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#六、发布前检查清单" title="六、发布前检查清单" data-toc-text="六、发布前检查清单">六、发布前检查清单</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#七、两个还不满意的地方" title="七、两个还不满意的地方" data-toc-text="七、两个还不满意的地方">七、两个还不满意的地方</a>
+                    
+                        <a class="toc-link toc-link--h2" href="#相关阅读" title="相关阅读" data-toc-text="相关阅读">相关阅读</a>
+                    
+                </div>
+            </nav>
+            
+
+            
+            <section class="card" aria-labelledby="relTitle">
+                <h2 class="card-title" id="relTitle">📎 相关文章</h2>
+                <ul class="related-list" id="relatedList">
+                    
+                        <li><a href="/Blog/2026/11/markdown-typesetting/">Markdown 与排版规范：一份能搬到任何地方的稿子</a></li>
+                    
+                        <li><a href="/Blog/2026/11/one-click-deploy/">本地一键部署脚本：push 即上线</a></li>
+                    
+                        <li><a href="/Blog/2026/11/no-domain-yet/">先不买域名，但把后路留好</a></li>
+                    
+                        <li><a href="/Blog/2026/11/why-self-host-blog/">为什么 2026 年还要自己搭一个博客：三笔账算完再决定</a></li>
+                    
+                </ul>
+            </section>
+            
+
+            <section class="card" aria-labelledby="authorTitle">
+                <h2 class="card-title" id="authorTitle">✍️ 关于作者</h2>
+                <div class="profile-avatar" style="width:76px;height:76px;font-size:2.3rem" aria-hidden="true">🐱</div>
+                <p class="profile-name" style="text-align:center">博主</p>
+                <p class="profile-role" style="text-align:center">BLOGGER</p>
+                <p class="profile-bio" style="text-align:center;font-size:.82rem">这里是作者简介。
+用一两句话介绍你自己，或者这个博客打算写些什么。
+</p>
+                <p style="text-align:center;margin-top:12px">
+                    <a class="link-more" href="/Blog/about">▶ 了解更多</a>
+                </p>
+            </section>
+
+        </aside>
+    </div>
+</div>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="shell">
+        <div class="footer-grid">
+            <div>
+                <span class="footer-h">关于本站</span>
+                <p style="font-size:.88rem;color:var(--ink-2);line-height:1.8">
+                    这里是页脚简介。用一两句话说明这个博客的内容方向，
+让读者一眼知道这里在写什么。
+
+                </p>
+                <p style="margin-top:12px">
+                    <span class="footer-seal" aria-hidden="true">我的<br>博客</span>
+                </p>
+            </div>
+            <div>
+                <span class="footer-h">快速导航</span>
+                <nav class="footer-list" aria-label="页脚导航">
+                    
+                        
+                        <a href="/Blog/">首页</a>
+                    
+                        
+                        <a href="/Blog/archives">归档</a>
+                    
+                        
+                        <a href="/Blog/tags">标签</a>
+                    
+                        
+                        <a href="/Blog/categories">分类</a>
+                    
+                        
+                        <a href="/Blog/about">关于</a>
+                    
+                </nav>
+            </div>
+            <div>
+                <span class="footer-h">热门分类</span>
+                <nav class="footer-list" aria-label="分类导航">
+                    
+                        <a href="/Blog/categories/%E7%94%B5%E8%84%91%E7%BB%B4%E4%BF%AE/">电脑维修</a>
+                    
+                        <a href="/Blog/categories/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">使用指南</a>
+                    
+                </nav>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <span>&copy; 2026 我的博客 — 保持热爱，持续记录。</span>
+            <span>Made with Hexo</span>
+        </div>
+    </div>
+</footer>
+
+<div class="fabs">
+    <button class="fab fab--top" id="topBtn" type="button" data-tip="回到顶部" title="回到顶部" aria-label="回到顶部" aria-hidden="true">⬆</button>
+    <button class="fab" id="fabSearch" type="button" data-tip="搜索文章" title="搜索文章" aria-label="搜索文章">🔍</button>
+</div>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="站内搜索" aria-hidden="true">
+    <div class="search-panel">
+        <div class="search-field">
+            <span aria-hidden="true" style="font-size:1.1rem">🔍</span>
+            <input class="search-input" id="searchInput" type="search" placeholder="搜索文章标题、标签或关键词…" aria-label="搜索关键词" autocomplete="off">
+            <button class="icon-btn" id="searchClose" type="button" aria-label="关闭搜索">✕</button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-hint">
+            <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+            <span><kbd>Enter</kbd> 打开</span>
+            <span><kbd>Esc</kbd> 关闭</span>
+            <span><kbd>Ctrl</kbd>+<kbd>K</kbd> 随时唤起</span>
+        </div>
+    </div>
+</div>
+
+
+<script src="/Blog/js/app.js" defer></script>
+</body>
+</html>

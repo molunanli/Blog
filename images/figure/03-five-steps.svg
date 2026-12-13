@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-label="配图上传前的五个动作：截取、裁切、缩放到显示宽度的两倍、选格式压缩、命名并写图注">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .st { font-size: 13px; font-weight: 700; }
+    .sd { font-size: 10.5px; fill: #4c463e; }
+    .num { font-size: 11.5px; font-weight: 700; }
+    .cn { font-size: 11.5px; font-weight: 700; fill: #fffdf6; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .dot { fill: #2f5d8a; }
+    .dot2 { fill: #4f7f47; }
+    .thread { stroke: #d8cdb6; stroke-width: 2; stroke-dasharray: 3 4; }
+    .c1 { fill: #2f5d8a; }
+    .c2 { fill: #b02f2f; }
+    .c3 { fill: #3f6b38; }
+  </style>
+
+  <rect class="bg" width="680" height="430"/>
+
+  <text class="t th" x="30" y="36">一张图从屏幕到页面，中间有五个动作</text>
+  <text class="t ts" x="30" y="58">前三个决定它清不清楚，第四个决定它贵不贵，第五个决定三个月后你还认不认得它</text>
+
+  <line class="thread" x1="46" y1="96" x2="46" y2="340"/>
+
+  <!-- 步骤 1 -->
+  <circle class="dot" cx="46" cy="100" r="13"/>
+  <text class="t cn" x="46" y="104" text-anchor="middle">1</text>
+  <text class="t st" x="74" y="98">截：只截你要说的那一块</text>
+  <text class="t sd" x="74" y="116">整屏截图里 70% 是读者不需要的东西</text>
+  <text class="t num c1" x="634" y="104" text-anchor="end">1440×900</text>
+
+  <!-- 步骤 2 -->
+  <circle class="dot" cx="46" cy="158" r="13"/>
+  <text class="t cn" x="46" y="162" text-anchor="middle">2</text>
+  <text class="t st" x="74" y="156">裁：去掉窗口边框、任务栏、无关侧栏</text>
+  <text class="t sd" x="74" y="174">裁掉的部分不产生信息，只产生体积</text>
+  <text class="t num c1" x="634" y="162" text-anchor="end">1380×760</text>
+
+  <!-- 步骤 3 -->
+  <circle class="dot" cx="46" cy="216" r="13"/>
+  <text class="t cn" x="46" y="220" text-anchor="middle">3</text>
+  <text class="t st" x="74" y="214">缩：缩到“显示宽度 × 2”就停</text>
+  <text class="t sd" x="74" y="232">内容区 680 px → 1360 px；再大只是给视网膜屏看的浪费</text>
+  <text class="t num c1" x="634" y="220" text-anchor="end">1360 宽</text>
+
+  <!-- 步骤 4 -->
+  <circle class="dot" cx="46" cy="274" r="13"/>
+  <text class="t cn" x="46" y="278" text-anchor="middle">4</text>
+  <text class="t st" x="74" y="272">压：选对格式，比调参数有用十倍</text>
+  <text class="t sd" x="74" y="290">截图用 WebP q80；能画成线条图，就别截图了</text>
+  <text class="t num c2" x="634" y="278" text-anchor="end">56 → 24 KB</text>
+
+  <!-- 步骤 5 -->
+  <circle class="dot2" cx="46" cy="332" r="13"/>
+  <text class="t cn" x="46" y="336" text-anchor="middle">5</text>
+  <text class="t st" x="74" y="330">命名 + 图注：三个月后还认得</text>
+  <text class="t sd" x="74" y="348">images/栏目/序号-语义.svg　+　*图 N：这句话想让人看到什么*</text>
+  <text class="t num c3" x="634" y="336" text-anchor="end">3.9 KB</text>
+
+  <text class="t ft" x="30" y="392">第 4 步能把 56 KB 压到 24 KB；而“根本不用位图”能压到 3.9 KB。</text>
+  <text class="t ft" x="30" y="414">前者是省，后者是不需要。先想能不能不拍，再想怎么压。</text>
+</svg>

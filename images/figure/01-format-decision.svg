@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 424" role="img" aria-label="配图格式选型决策：线条文字色块画出来的用手写 SVG，屏幕内容用 WebP，照片用 WebP 或 JPEG">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .q { font-size: 13.5px; font-weight: 700; }
+    .qd { font-size: 10.5px; fill: #6b6459; }
+    .a { font-size: 14px; font-weight: 700; }
+    .ad { font-size: 10.5px; fill: #4c463e; }
+    .num { font-size: 12px; font-weight: 700; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .card { fill: #fffdf6; stroke: #e0d6c0; stroke-width: 1.5; }
+    .qbox { fill: #f2ece0; stroke: #e5dcc9; stroke-width: 1; }
+    .ar { stroke: #b9ae98; stroke-width: 1.8; fill: none; }
+    .c1 { fill: #2f5d8a; }
+    .c2 { fill: #b02f2f; }
+    .c3 { fill: #3f6b38; }
+  </style>
+
+  <rect class="bg" width="680" height="424"/>
+
+  <text class="t th" x="30" y="36">先问这张图是什么，再问用什么格式</text>
+  <text class="t ts" x="30" y="58">三种图，三种压法，选错方向再压也是白费</text>
+
+  <!-- 行 1：示意图 -->
+  <rect class="card" x="30" y="80" width="616" height="94" rx="8"/>
+  <rect class="qbox" x="42" y="92" width="238" height="70" rx="6"/>
+  <text class="t q" x="54" y="118">线条 / 文字 / 色块画的？</text>
+  <text class="t qd" x="54" y="138">示意图、流程图、架构图</text>
+  <text class="t qd" x="54" y="153">不需要“像照片”</text>
+  <path class="ar" d="M288 127 h18"/>
+  <path class="ar" d="M300 121 l7 6 -7 6"/>
+  <text class="t a c1" x="318" y="118">手写 SVG</text>
+  <text class="t ad" x="318" y="140">任意缩放不糊，改字不用重画</text>
+  <text class="t ad" x="318" y="156">本站 49 张全用这个，平均 3.9 KB</text>
+  <text class="t num c1" x="634" y="118" text-anchor="end">3.9 KB</text>
+
+  <!-- 行 2：屏幕截图 -->
+  <rect class="card" x="30" y="184" width="616" height="94" rx="8"/>
+  <rect class="qbox" x="42" y="196" width="238" height="70" rx="6"/>
+  <text class="t q" x="54" y="222">是屏幕上的内容？</text>
+  <text class="t qd" x="54" y="242">设置页、报错窗口、菜单、</text>
+  <text class="t qd" x="54" y="257">任何“所见即所得”的界面</text>
+  <path class="ar" d="M288 231 h18"/>
+  <path class="ar" d="M300 225 l7 6 -7 6"/>
+  <text class="t a c2" x="318" y="222">WebP q80</text>
+  <text class="t ad" x="318" y="244">只有 PNG 的 41%；JPEG 反而大 8%</text>
+  <text class="t ad" x="318" y="260">锐利文字是 JPEG 的软肋</text>
+  <text class="t num c2" x="634" y="222" text-anchor="end">-59%</text>
+
+  <!-- 行 3：照片 -->
+  <rect class="card" x="30" y="288" width="616" height="94" rx="8"/>
+  <rect class="qbox" x="42" y="300" width="238" height="70" rx="6"/>
+  <text class="t q" x="54" y="326">连续色调？</text>
+  <text class="t qd" x="54" y="346">照片、壁纸、实物、扫描件</text>
+  <text class="t qd" x="54" y="361">没有大块纯色，细节满屏</text>
+  <path class="ar" d="M288 335 h18"/>
+  <path class="ar" d="M300 329 l7 6 -7 6"/>
+  <text class="t a c3" x="318" y="326">WebP，或 JPEG q85</text>
+  <text class="t ad" x="318" y="348">这一类用 PNG 会爆：实测 1.1 MB</text>
+  <text class="t ad" x="318" y="364">同图 WebP 只要 18 KB</text>
+  <text class="t num c3" x="634" y="326" text-anchor="end">-99%</text>
+
+  <text class="t ft" x="30" y="406">判断顺序别搞反：先看图的本质，再看压缩参数。给照片调 PNG 的压缩级别，是白花时间。</text>
+</svg>

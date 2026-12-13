@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="同一张图在不同格式下的体积对比，以 PNG 为 100% 基准：界面截图用 WebP 只有 41%，JPEG 反而 108%；照片用 PNG 是 1.1MB，WebP 只有 2%">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .grp { font-size: 12.5px; font-weight: 700; fill: #1c1a17; }
+    .grpd { font-size: 10.5px; fill: #6b6459; }
+    .lb { font-size: 10.5px; fill: #4c463e; }
+    .vl { font-size: 10.5px; font-weight: 700; }
+    .vli { font-size: 10.5px; font-weight: 700; fill: #fffdf6; }
+    .ax { font-size: 10px; fill: #8a8175; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .ln { stroke: #e5dcc9; stroke-width: 1; }
+    .ref { stroke: #8a8175; stroke-width: 1; stroke-dasharray: 4 4; }
+    .png { fill: #8a8175; }
+    .webp { fill: #4f7f47; }
+    .jpg { fill: #c9962a; }
+    .axis { stroke: #b9ae98; stroke-width: 1.2; }
+  </style>
+
+  <rect class="bg" width="680" height="400"/>
+
+  <text class="t th" x="30" y="36">同一张图，换个格式差多少</text>
+  <text class="t ts" x="30" y="58">横轴是“相对 PNG 的体积”。PNG 恒为 100%，所以两类图可以放心比长度</text>
+
+  <!-- 组 1：界面截图 -->
+  <text class="t grp" x="30" y="92">界面截图</text>
+  <text class="t grpd" x="30" y="108">1440×900｜锐利文字 + 大块纯色</text>
+
+  <text class="t lb" x="146" y="131" text-anchor="end">PNG</text>
+  <rect class="png" x="150" y="118" width="436" height="18" rx="3"/>
+  <text class="t vli" x="578" y="131" text-anchor="end">56.6 KB</text>
+
+  <text class="t lb" x="146" y="159" text-anchor="end">WebP q80</text>
+  <rect class="webp" x="150" y="146" width="179" height="18" rx="3"/>
+  <text class="t vl webp" x="337" y="159">23.4 KB · 41%</text>
+
+  <text class="t lb" x="146" y="187" text-anchor="end">JPEG q85</text>
+  <rect class="jpg" x="150" y="174" width="471" height="18" rx="3"/>
+  <text class="t vli" x="613" y="187" text-anchor="end">61.0 KB · 108%</text>
+
+  <line class="ln" x1="30" y1="206" x2="646" y2="206"/>
+
+  <!-- 组 2：照片 -->
+  <text class="t grp" x="30" y="230">照片</text>
+  <text class="t grpd" x="30" y="246">1440×900｜连续色调 + 细噪声</text>
+
+  <text class="t lb" x="146" y="269" text-anchor="end">PNG</text>
+  <rect class="png" x="150" y="256" width="436" height="18" rx="3"/>
+  <text class="t vli" x="578" y="269" text-anchor="end">1157 KB</text>
+
+  <text class="t lb" x="146" y="297" text-anchor="end">WebP q80</text>
+  <rect class="webp" x="150" y="284" width="9" height="18" rx="3"/>
+  <text class="t vl webp" x="167" y="297">18.1 KB · 2%</text>
+
+  <text class="t lb" x="146" y="325" text-anchor="end">JPEG q85</text>
+  <rect class="jpg" x="150" y="312" width="26" height="18" rx="3"/>
+  <text class="t vl jpg" x="184" y="325">68.2 KB · 6%</text>
+
+  <!-- 参考线：100% -->
+  <line class="ref" x1="586" y1="110" x2="586" y2="338"/>
+  <text class="t ax" x="586" y="350" text-anchor="middle">PNG = 100%</text>
+
+  <!-- 轴 -->
+  <line class="axis" x1="150" y1="338" x2="630" y2="338"/>
+  <line class="axis" x1="150" y1="338" x2="150" y2="343"/>
+  <line class="axis" x1="368" y1="338" x2="368" y2="343"/>
+  <line class="axis" x1="586" y1="338" x2="586" y2="343"/>
+  <text class="t ax" x="150" y="358" text-anchor="middle">0</text>
+  <text class="t ax" x="368" y="358" text-anchor="middle">50%</text>
+
+  <text class="t ft" x="30" y="382">注意第一组：JPEG 比 PNG 还大 8%。锐利文字加纯色块，正是 JPEG 最不擅长的组合。</text>
+</svg>

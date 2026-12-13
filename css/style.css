@@ -190,6 +190,9 @@ body {
 
 img {
     max-width: 100%;
+    /* 有 width/height 属性的图（位图截图）缺这一行会被拉伸；
+       SVG 自带 viewBox，加与不加都一样 */
+    height: auto;
     display: block;
 }
 
