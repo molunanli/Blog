@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 424" role="img" aria-label="本站真实发生过的评论分裂：同一篇 welcome 在同一天内产生了两条 discussion，一条的 key 是 2026/09/welcome/，另一条是 Blog/2026/09/welcome/，两条各有一条评论，页面上只能显示其中一条">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .tm { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; fill: #6b6459; }
+    .key { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; font-weight: 700; }
+    .ds { font-size: 10.5px; fill: #4c463e; }
+    .tag { font-size: 10px; font-weight: 700; }
+    .dead { fill: #f2ece0; stroke: #c9bda3; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .live { fill: #fffdf6; stroke: #4f7f47; stroke-width: 2; }
+    .rail { stroke: #c9bda3; stroke-width: 2; }
+    .dot1 { fill: #a89e8c; }
+    .dot2 { fill: #4f7f47; }
+    .ar { stroke: #b9ae98; stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+  </style>
+
+  <rect class="bg" width="680" height="424"/>
+
+  <text class="t th" x="30" y="36">不是“以后可能会失联”——这个站已经分裂过一次</text>
+  <text class="t ts" x="30" y="58">同一篇文章、同一天、两条 discussion，各有 1 条评论</text>
+
+  <line class="rail" x1="170" y1="106" x2="170" y2="336"/>
+
+  <!-- 节点 1 -->
+  <circle class="dot1" cx="170" cy="140" r="7"/>
+  <text class="t tm" x="154" y="136" text-anchor="end">09-03</text>
+  <text class="t tm" x="154" y="151" text-anchor="end">00:46</text>
+
+  <rect class="dead" x="200" y="106" width="446" height="86" rx="8"/>
+  <text class="t key" x="216" y="132" style="fill:#6b6459">2026/09/welcome/</text>
+  <text class="t ds" x="216" y="154">root 还是 <tspan font-family="ui-monospace, Consolas, monospace">/</tspan> 时的 pathname</text>
+  <text class="t ds" x="216" y="172">Discussion #1　有 1 条评论</text>
+  <text class="t tag" x="630" y="132" text-anchor="end" style="fill:#b02f2f">现在看不到</text>
+
+  <!-- 中间的成因 -->
+  <text class="t ds" x="200" y="230">同一天下午改了 root：<tspan font-family="ui-monospace, Consolas, monospace">/</tspan> → <tspan font-family="ui-monospace, Consolas, monospace">/Blog/</tspan>，pathname 跟着变，giscus 找不到旧 key</text>
+  <path class="ar" d="M170 150 v20 h-20"/>
+  <path class="ar" d="M170 282 v-16 h30"/>
+
+  <!-- 节点 2 -->
+  <circle class="dot2" cx="170" cy="300" r="7"/>
+  <text class="t tm" x="154" y="296" text-anchor="end">09-03</text>
+  <text class="t tm" x="154" y="311" text-anchor="end">14:35</text>
+
+  <rect class="live" x="200" y="266" width="446" height="86" rx="8"/>
+  <text class="t key" x="216" y="292" style="fill:#3f6b38">Blog/2026/09/welcome/</text>
+  <text class="t ds" x="216" y="314">root 改成 <tspan font-family="ui-monospace, Consolas, monospace">/Blog/</tspan> 之后的新 pathname</text>
+  <text class="t ds" x="216" y="332">Discussion #2　也有 1 条评论</text>
+  <text class="t tag" x="630" y="292" text-anchor="end" style="fill:#3f6b38">今天显示的是这条</text>
+
+  <text class="t ft" x="30" y="380">读者打开那篇文章，只看到 1 条评论——另一条从来没被删，只是 key 对不上、没人找得到它。</text>
+  <text class="t ft" x="30" y="402">这就是 pathname 的代价：它把评论绑在了地址上，而地址是最容易被你改掉的东西。</text>
+</svg>

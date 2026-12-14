@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 426" role="img" aria-label="Giscus 四种 mapping 方式在四种变化下的存活情况：pathname 怕换 root 和改永久链接，url 怕换域名，title 怕改标题，specific 全不怕但要手工维护">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .hd { font-size: 10.5px; font-weight: 700; fill: #4c463e; }
+    .row { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; font-weight: 700; }
+    .ds { font-size: 9.5px; fill: #6b6459; }
+    .ok { font-size: 15px; font-weight: 700; fill: #3f6b38; }
+    .no { font-size: 15px; font-weight: 700; fill: #b02f2f; }
+    .ln { stroke: #e5dcc9; stroke-width: 1; }
+    .band { fill: #f2ece0; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+  </style>
+
+  <rect class="bg" width="680" height="426"/>
+
+  <text class="t th" x="30" y="36">评论存不存得住，取决于你用什么当钥匙</text>
+  <text class="t ts" x="30" y="58">同一篇文章，四种钥匙，四种变化下的存活情况</text>
+
+  <text class="t hd" x="30" y="92">mapping</text>
+  <text class="t hd" x="266" y="92" text-anchor="middle">换 root</text>
+  <text class="t hd" x="376" y="92" text-anchor="middle">换域名</text>
+  <text class="t hd" x="486" y="92" text-anchor="middle">改文章标题</text>
+  <text class="t hd" x="596" y="92" text-anchor="middle">改永久链接</text>
+  <line class="ln" x1="30" y1="102" x2="646" y2="102"/>
+
+  <!-- pathname（本站现状） -->
+  <rect class="band" x="24" y="110" width="628" height="54" rx="6"/>
+  <text class="t row" x="34" y="132">pathname</text>
+  <text class="t ds" x="34" y="150">本站现状：/Blog/2026/11/xxx/</text>
+  <text class="t no" x="266" y="140" text-anchor="middle">✗</text>
+  <text class="t ok" x="376" y="140" text-anchor="middle">✓</text>
+  <text class="t ok" x="486" y="140" text-anchor="middle">✓</text>
+  <text class="t no" x="596" y="140" text-anchor="middle">✗</text>
+
+  <!-- url -->
+  <text class="t row" x="34" y="188">url</text>
+  <text class="t ds" x="34" y="206">完整地址，含域名</text>
+  <text class="t no" x="266" y="196" text-anchor="middle">✗</text>
+  <text class="t no" x="376" y="196" text-anchor="middle">✗</text>
+  <text class="t ok" x="486" y="196" text-anchor="middle">✓</text>
+  <text class="t no" x="596" y="196" text-anchor="middle">✗</text>
+
+  <!-- title -->
+  <text class="t row" x="34" y="244">title</text>
+  <text class="t ds" x="34" y="262">页面标题，与地址无关</text>
+  <text class="t ok" x="266" y="252" text-anchor="middle">✓</text>
+  <text class="t ok" x="376" y="252" text-anchor="middle">✓</text>
+  <text class="t no" x="486" y="252" text-anchor="middle">✗</text>
+  <text class="t ok" x="596" y="252" text-anchor="middle">✓</text>
+
+  <!-- specific -->
+  <text class="t row" x="34" y="300">specific</text>
+  <text class="t ds" x="34" y="318">自己写死一个 key</text>
+  <text class="t ok" x="266" y="308" text-anchor="middle">✓</text>
+  <text class="t ok" x="376" y="308" text-anchor="middle">✓</text>
+  <text class="t ok" x="486" y="308" text-anchor="middle">✓</text>
+  <text class="t ok" x="596" y="308" text-anchor="middle">✓</text>
+
+  <line class="ln" x1="30" y1="334" x2="646" y2="334"/>
+
+  <text class="t ft" x="30" y="360">✓ 原有评论仍能对上　✗ 对不上：评论还在 GitHub 上，但页面上再也显示不出来</text>
+  <text class="t ft" x="30" y="382">没有全赢的选项：title 拿“改标题”换来了“地址自由”，specific 全靠你自己维护。</text>
+  <text class="t ft" x="30" y="404">注：pathname 那格“换域名 ✓”的前提是 root 不变；买域名时通常会去掉 /Blog/，那时照样断。</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-label="四种评论方案对比：Disqus 数据在第三方且国内访问不稳定，Utterances 存 GitHub Issues，giscus 存 GitHub Discussions，Waline 自托管数据归自己">
+  <style>
+    .bg { fill: #f7f1e3; }
+    .t { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1c1a17; }
+    .th { font-size: 19px; font-weight: 700; }
+    .ts { font-size: 12.5px; fill: #4c463e; }
+    .hd { font-size: 10px; font-weight: 700; fill: #4c463e; }
+    .nm { font-size: 12px; font-weight: 700; }
+    .cell { font-size: 10px; fill: #4c463e; }
+    .cell2 { font-size: 10px; fill: #6b6459; }
+    .ln { stroke: #e5dcc9; stroke-width: 1; }
+    .row { fill: #fffdf6; stroke: #e0d6c0; stroke-width: 1.2; }
+    .hl { fill: #eef3ea; stroke: #4f7f47; stroke-width: 1.6; }
+    .ft { font-size: 11.5px; fill: #6b6459; }
+    .tag { font-size: 9px; font-weight: 700; fill: #fffdf6; }
+    .tg { fill: #4f7f47; }
+  </style>
+
+  <rect class="bg" width="680" height="420"/>
+
+  <text class="t th" x="30" y="36">四种评论方案，差别不在功能，在“数据存在谁那里”</text>
+  <text class="t ts" x="30" y="58">功能都能满足留言；区别是四件事：数据归属、读者门槛、你的成本、国内可达性</text>
+
+  <text class="t hd" x="40" y="92">方案</text>
+  <text class="t hd" x="186" y="92">数据存在哪</text>
+  <text class="t hd" x="376" y="92">读者必须有什么</text>
+  <text class="t hd" x="536" y="92">代价</text>
+  <line class="ln" x1="30" y1="100" x2="646" y2="100"/>
+
+  <!-- Disqus -->
+  <rect class="row" x="30" y="108" width="616" height="62" rx="6"/>
+  <text class="t nm" x="40" y="134">Disqus</text>
+  <text class="t cell2" x="40" y="150">第三方 SaaS</text>
+  <text class="t cell" x="186" y="134">Disqus 的服务器</text>
+  <text class="t cell2" x="186" y="150">不在你手里</text>
+  <text class="t cell" x="376" y="134">Disqus 账号</text>
+  <text class="t cell2" x="376" y="150">或邮箱</text>
+  <text class="t cell" x="536" y="134">国内访问常不稳定</text>
+  <text class="t cell2" x="536" y="150">免费版带广告</text>
+
+  <!-- Utterances -->
+  <rect class="row" x="30" y="178" width="616" height="62" rx="6"/>
+  <text class="t nm" x="40" y="204">Utterances</text>
+  <text class="t cell2" x="40" y="220">GitHub Issues</text>
+  <text class="t cell" x="186" y="204">你自己仓库的 Issues</text>
+  <text class="t cell2" x="186" y="220">公开可查</text>
+  <text class="t cell" x="376" y="204">GitHub 账号</text>
+  <text class="t cell2" x="376" y="220">必须登录</text>
+  <text class="t cell" x="536" y="204">免费</text>
+  <text class="t cell2" x="536" y="220">Issue 里盖楼不自然</text>
+
+  <!-- giscus（本站） -->
+  <rect class="hl" x="30" y="248" width="616" height="62" rx="6"/>
+  <text class="t nm" x="40" y="274" style="fill:#3f6b38">Giscus</text>
+  <text class="t cell2" x="40" y="290">本站选它</text>
+  <text class="t cell" x="186" y="274">你自己仓库的 Discussions</text>
+  <text class="t cell2" x="186" y="290">公开可查</text>
+  <text class="t cell" x="376" y="274">GitHub 账号</text>
+  <text class="t cell2" x="376" y="290">必须登录</text>
+  <text class="t cell" x="536" y="274">免费</text>
+  <text class="t cell2" x="536" y="290">非技术读者多半不来</text>
+
+  <!-- Waline -->
+  <rect class="row" x="30" y="318" width="616" height="62" rx="6"/>
+  <text class="t nm" x="40" y="344">Waline / Twikoo</text>
+  <text class="t cell2" x="40" y="360">自托管</text>
+  <text class="t cell" x="186" y="344">自己的数据库</text>
+  <text class="t cell2" x="186" y="360">真正归你</text>
+  <text class="t cell" x="376" y="344">邮箱或社交登录</text>
+  <text class="t cell2" x="376" y="360">门槛最低</text>
+  <text class="t cell" x="536" y="344">要一台服务器或云函数</text>
+  <text class="t cell2" x="536" y="360">还要防垃圾评论</text>
+
+  <text class="t ft" x="30" y="400">选 Giscus 不是因为最好，是因为“零成本 + 数据在一处可查”这两条，恰好匹配一个没人评论的个人博客。</text>
+</svg>
