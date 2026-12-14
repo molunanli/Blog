@@ -61,12 +61,12 @@
   <text class="t ln3" x="30" y="320">体验线</text>
   <text class="t rg" x="30" y="336">#8 ~ #12</text>
   <text class="t ds" x="30" y="356">读者留不留得住</text>
-  <text class="t ds" x="30" y="372">第 8 篇已发，9 起待写</text>
+  <text class="t ds" x="30" y="372">第 8、9 篇已发，10 起待写</text>
   <line class="rail" x1="234" y1="344" x2="586" y2="344"/>
   <circle class="c3" cx="250" cy="344" r="16"/>
   <text class="t n" x="250" y="349" text-anchor="middle">8</text>
-  <circle class="empty" cx="334" cy="344" r="16"/>
-  <text class="t nw" x="334" y="349" text-anchor="middle">9</text>
+  <circle class="c3" cx="334" cy="344" r="16"/>
+  <text class="t n" x="334" y="349" text-anchor="middle">9</text>
   <circle class="empty" cx="418" cy="344" r="16"/>
   <text class="t nw" x="418" y="349" text-anchor="middle">10</text>
   <circle class="empty" cx="502" cy="344" r="16"/>
